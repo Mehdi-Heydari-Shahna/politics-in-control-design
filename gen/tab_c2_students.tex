@@ -1,0 +1,18 @@
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Second study, learned seats: error ratios (95\% interval) with the three replicate student banks (200 locked episodes per cell, per-episode mean over replicates). Each bank uses its own frozen weights and challenger predictor. The fixed incumbent is the \Hinf{} student.}
+\label{tab:c2students}
+\begin{tabular}{llcccc}\toprule
+Plant & Faults & R2 / R1 & R2 / equal vote & R2 / fixed incumbent & R1 / fixed incumbent \\\midrule
+Rigid servo & none & 1.00 (1.00--1.00) & 0.58 (0.57--0.59) & 0.97 (0.97--0.97) & 0.97 (0.97--0.97) \\
+ & seat & 1.00 (1.00--1.00) & 0.29 (0.26--0.32) & 0.99 (0.97--1.01) & 0.99 (0.97--1.01) \\
+ & seat + velocity, beyond bound & 0.21 (0.20--0.23) & 0.24 (0.23--0.25) & 1.30 (1.26--1.33) & 1.06 (1.05--1.07) \\
+ & seat + velocity, inside bound & 1.00 (1.00--1.00) & 0.41 (0.37--0.44) & 1.06 (1.05--1.07) & 1.06 (1.05--1.07) \\
+ & seat + encoder offset & 1.06 (1.05--1.07) & 0.50 (0.46--0.55) & 1.00 (0.99--1.01) & 1.00 (0.99--1.01) \\
+\addlinespace[3pt]
+Two-mass drive & none & 1.00 (1.00--1.00) & 0.70 (0.69--0.71) & 0.93 (0.92--0.93) & 0.93 (0.92--0.93) \\
+ & seat & 1.00 (1.00--1.00) & 0.29 (0.26--0.32) & 0.97 (0.94--0.99) & 0.97 (0.94--0.99) \\
+ & seat + velocity, beyond bound & 0.16 (0.15--0.17) & 0.20 (0.19--0.21) & 1.25 (1.22--1.29) & 1.06 (1.05--1.07) \\
+ & seat + velocity, inside bound & 1.00 (1.00--1.00) & 0.46 (0.42--0.50) & 1.09 (1.08--1.10) & 1.09 (1.08--1.10) \\
+ & seat + encoder offset & 1.07 (1.06--1.07) & 0.58 (0.53--0.63) & 0.98 (0.96--0.99) & 0.98 (0.97--0.99) \\
+\addlinespace[3pt]
+\bottomrule\end{tabular}\end{table}

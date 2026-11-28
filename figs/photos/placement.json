@@ -1,0 +1,314 @@
+{
+ "csm_groups": [
+  {
+   "figure": "csm_groups",
+   "file": "p11_landsgemeinde_glarus_sulc.jpg",
+   "original_px": [
+    1280,
+    960
+   ],
+   "placed_px": [
+    687,
+    515
+   ],
+   "print_mm": [
+    38.79,
+    29.07
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_groups",
+   "file": "p09_allotment_plates_livius.jpg",
+   "original_px": [
+    900,
+    368
+   ],
+   "placed_px": [
+    900,
+    368
+   ],
+   "print_mm": [
+    71.14,
+    29.09
+   ],
+   "dpi": 321
+  },
+  {
+   "figure": "csm_groups",
+   "file": "02_ballot_box_jaegers_2017.jpg",
+   "original_px": [
+    4858,
+    3238
+   ],
+   "placed_px": [
+    773,
+    515
+   ],
+   "print_mm": [
+    43.64,
+    29.08
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_groups",
+   "file": "p12_polling_station.jpg",
+   "original_px": [
+    3072,
+    2304
+   ],
+   "placed_px": [
+    818,
+    614
+   ],
+   "print_mm": [
+    46.17,
+    34.66
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_groups",
+   "file": "p13_ranked_ballot.jpg",
+   "original_px": [
+    1280,
+    960
+   ],
+   "placed_px": [
+    818,
+    614
+   ],
+   "print_mm": [
+    46.17,
+    34.66
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_groups",
+   "file": "p14_bundesrat.jpg",
+   "original_px": [
+    1280,
+    724
+   ],
+   "placed_px": [
+    1085,
+    614
+   ],
+   "print_mm": [
+    61.22,
+    34.65
+   ],
+   "dpi": 450
+  }
+ ],
+ "csm_poster": [
+  {
+   "figure": "csm_poster",
+   "file": "p01_pnyx_bema.jpg",
+   "original_px": [
+    700,
+    462
+   ],
+   "placed_px": [
+    244,
+    161
+   ],
+   "print_mm": [
+    13.8,
+    9.11
+   ],
+   "dpi": 449
+  },
+  {
+   "figure": "csm_poster",
+   "file": "p02_bill_of_rights_nara.jpg",
+   "original_px": [
+    3600,
+    3828
+   ],
+   "placed_px": [
+    152,
+    162
+   ],
+   "print_mm": [
+    8.57,
+    9.13
+   ],
+   "dpi": 451
+  },
+  {
+   "figure": "csm_poster",
+   "file": "p03_supreme_court_loc.jpg",
+   "original_px": [
+    818,
+    1024
+   ],
+   "placed_px": [
+    129,
+    161
+   ],
+   "print_mm": [
+    7.28,
+    9.08
+   ],
+   "dpi": 450
+  }
+ ],
+ "csm_regimes": [
+  {
+   "figure": "csm_regimes",
+   "file": "p04_winter_palace_shiva.jpg",
+   "original_px": [
+    5362,
+    3574
+   ],
+   "placed_px": [
+    248,
+    165
+   ],
+   "print_mm": [
+    14.01,
+    9.32
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p01_pnyx_bema.jpg",
+   "original_px": [
+    700,
+    462
+   ],
+   "placed_px": [
+    251,
+    166
+   ],
+   "print_mm": [
+    14.14,
+    9.35
+   ],
+   "dpi": 451
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p05_westminster_colin.jpg",
+   "original_px": [
+    7888,
+    5259
+   ],
+   "placed_px": [
+    248,
+    165
+   ],
+   "print_mm": [
+    14.0,
+    9.32
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p06_independence_hall.jpg",
+   "original_px": [
+    2609,
+    1963
+   ],
+   "placed_px": [
+    167,
+    126
+   ],
+   "print_mm": [
+    9.44,
+    7.12
+   ],
+   "dpi": 449
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p07_exam_cells_nanjing.jpg",
+   "original_px": [
+    1044,
+    1516
+   ],
+   "placed_px": [
+    114,
+    166
+   ],
+   "print_mm": [
+    6.43,
+    9.36
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p08_apollo_mocr_nasa.jpg",
+   "original_px": [
+    11600,
+    8700
+   ],
+   "placed_px": [
+    221,
+    166
+   ],
+   "print_mm": [
+    12.45,
+    9.35
+   ],
+   "dpi": 451
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p09_allotment_plates_livius.jpg",
+   "original_px": [
+    900,
+    368
+   ],
+   "placed_px": [
+    282,
+    115
+   ],
+   "print_mm": [
+    15.94,
+    6.5
+   ],
+   "dpi": 449
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p03_supreme_court_loc.jpg",
+   "original_px": [
+    818,
+    1024
+   ],
+   "placed_px": [
+    132,
+    165
+   ],
+   "print_mm": [
+    7.46,
+    9.32
+   ],
+   "dpi": 450
+  },
+  {
+   "figure": "csm_regimes",
+   "file": "p10_curia_julia.jpg",
+   "original_px": [
+    531,
+    600
+   ],
+   "placed_px": [
+    146,
+    165
+   ],
+   "print_mm": [
+    8.26,
+    9.34
+   ],
+   "dpi": 449
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+servo/none   R3 0.88 best sar4 0.82 | R3/best 1.06 (1.06-1.07) fail | vs residual_r 0.70 (0.69-0.71) fixed 1.01 (1.01-1.02) noscreen 1.00 (1.00-1.00) noaudit 0.74 (0.73-0.75) w0 1.00 (1.00-1.00) R2 1.00 (0.99-1.00)
+servo/seat   R3 0.93 best sar4 0.98 | R3/best 0.95 (0.92-0.98) fail | vs residual_r 0.65 (0.63-0.67) fixed 0.96 (0.94-0.98) noscreen 0.84 (0.81-0.86) noaudit 0.66 (0.64-0.68) w0 0.99 (0.98-1.00) R2 0.83 (0.81-0.86)
+servo/vout   R3 2.59 best sar4 2.92 | R3/best 0.89 (0.88-0.90) PASS | vs residual_r 0.82 (0.80-0.84) fixed 0.95 (0.94-0.97) noscreen 0.95 (0.94-0.97) noaudit 0.83 (0.80-0.86) w0 1.01 (1.00-1.01) R2 0.54 (0.51-0.57)
+servo/vin    R3 1.06 best sar4 1.16 | R3/best 0.92 (0.90-0.94) PASS | vs residual_r 0.63 (0.61-0.65) fixed 0.97 (0.94-0.99) noscreen 0.86 (0.84-0.89) noaudit 0.68 (0.66-0.70) w0 0.99 (0.97-1.00) R2 0.38 (0.37-0.40)
+servo/qstep  R3 3.18 best sa4 3.02 | R3/best 1.05 (1.04-1.07) fail | vs residual_r 0.81 (0.79-0.83) fixed 0.99 (0.98-1.00) noscreen 0.94 (0.92-0.96) noaudit 0.82 (0.80-0.84) w0 1.00 (0.99-1.00) R2 0.95 (0.93-0.96)
+flex/none    R3 0.33 best sar4 0.33 | R3/best 1.00 (1.00-1.01) PASS | vs residual_r 0.67 (0.66-0.67) fixed 0.95 (0.95-0.96) noscreen 1.00 (1.00-1.00) noaudit 0.74 (0.73-0.75) w0 0.95 (0.95-0.96) R2 0.96 (0.96-0.97)
+flex/seat    R3 0.38 best sar4 0.51 | R3/best 0.74 (0.71-0.76) PASS | vs residual_r 0.65 (0.64-0.66) fixed 0.95 (0.94-0.97) noscreen 0.61 (0.58-0.64) noaudit 0.68 (0.66-0.70) w0 0.96 (0.95-0.97) R2 0.62 (0.59-0.65)
+flex/vout    R3 1.85 best sar4 2.43 | R3/best 0.76 (0.75-0.77) PASS | vs residual_r 1.03 (1.01-1.05) fixed 0.89 (0.88-0.90) noscreen 0.86 (0.84-0.88) noaudit 0.90 (0.88-0.92) w0 1.02 (1.01-1.02) R2 0.62 (0.60-0.65)
+flex/vin     R3 0.51 best sar4 0.68 | R3/best 0.75 (0.73-0.77) PASS | vs residual_r 0.73 (0.72-0.74) fixed 0.95 (0.95-0.96) noscreen 0.66 (0.63-0.69) noaudit 0.75 (0.73-0.76) w0 0.99 (0.98-0.99) R2 0.22 (0.21-0.23)
+flex/qstep   R3 2.30 best sa4 2.31 | R3/best 1.00 (0.98-1.01) fail | vs residual_r 0.88 (0.87-0.89) fixed 0.99 (0.99-1.00) noscreen 0.86 (0.84-0.88) noaudit 0.90 (0.88-0.91) w0 0.99 (0.99-1.00) R2 0.88 (0.86-0.90)
+GATE FAILED | cells passing 6 | better 6 worse 2 | pooled vs best standalone (8 fault cells) 0.87 (0.87-0.88) | all 10 0.90 (0.90-0.91) | violations 0
+pooled vs single standalone controllers: {'sa0': 0.44, 'sa1': 0.3, 'sa2': 0.19, 'sa3': 0.17, 'sa4': 0.36, 'sar0': 0.45, 'sar1': 0.34, 'sar2': 0.63, 'sar3': 0.24, 'sar4': 0.86}

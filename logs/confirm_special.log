@@ -1,0 +1,4 @@
+servo vout events 91 {'R1': 9.35, 'R2': 2.38, 'standalone': 1.23, 'fixed': 1.36, 'residual': 2.05, 'tol': 2.36}
+servo vin events 116 {'R1': 2.76, 'R2': 2.76, 'standalone': 0.57, 'fixed': 2.23, 'residual': 0.68, 'tol': 0.83}
+flex vout events 110 {'R1': 8.77, 'R2': 1.54, 'standalone': 1.56, 'fixed': 1.92, 'residual': 2.33, 'tol': 1.53}
+flex vin events 110 {'R1': 2.49, 'R2': 2.49, 'standalone': 0.73, 'fixed': 1.96, 'residual': 1.41, 'tol': 0.81}

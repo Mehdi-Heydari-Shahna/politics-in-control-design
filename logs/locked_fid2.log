@@ -1,0 +1,2 @@
+typical agree 0.95712 cert {'sampled': 20000, 'same_structure': 11448, 'certified': 1962, 'certified_disagree': 0} p99 [0.0044 0.0015 0.0015 0.0015 0.0015]
+envelope agree 0.877145 cert {'sampled': 20000, 'same_structure': 10797, 'certified': 1037, 'certified_disagree': 0} p99 [0.0171 0.0063 0.0078 0.0078 0.0054]

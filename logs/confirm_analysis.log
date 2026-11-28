@@ -1,0 +1,15 @@
+tuned: {'servo': (0, 0), 'flex': (1, 0)}
+servo/none   n=400 R1: standalone 0.76 (0.75-0.77) residual 0.72 (0.71-0.73) fixed 0.96 (0.95-0.96) | R2: standalone 0.76 (0.75-0.77) residual 0.72 (0.71-0.73) fixed 0.96 (0.95-0.96) | R2/R1 1.00 (1.00-1.00)
+servo/seat   n=400 R1: standalone 0.81 (0.79-0.83) residual 0.80 (0.77-0.83) fixed 0.97 (0.96-0.99) | R2: standalone 0.81 (0.79-0.83) residual 0.80 (0.77-0.83) fixed 0.97 (0.96-0.99) | R2/R1 1.00 (1.00-1.00)
+servo/vout   n=400 R1: standalone 5.38 (5.06-5.69) residual 4.14 (3.87-4.42) fixed 1.20 (1.17-1.23) | R2: standalone 1.31 (1.24-1.38) residual 1.01 (0.96-1.06) fixed 1.31 (1.25-1.38) | R2/R1 0.24 (0.23-0.26)
+servo/vin    n=400 R1: standalone 1.76 (1.69-1.84) residual 1.66 (1.58-1.74) fixed 1.21 (1.19-1.23) | R2: standalone 1.76 (1.69-1.84) residual 1.66 (1.58-1.74) fixed 1.21 (1.19-1.23) | R2/R1 1.00 (1.00-1.00)
+servo/qstep  n=400 R1: standalone 0.88 (0.87-0.90) residual 0.86 (0.84-0.88) fixed 0.98 (0.97-0.99) | R2: standalone 0.93 (0.92-0.95) residual 0.90 (0.88-0.93) fixed 0.97 (0.96-0.98) | R2/R1 1.06 (1.05-1.06)
+flex/none    n=400 R1: standalone 0.40 (0.38-0.41) residual 0.74 (0.73-0.75) fixed 0.92 (0.92-0.93) | R2: standalone 0.40 (0.38-0.41) residual 0.74 (0.73-0.75) fixed 0.92 (0.92-0.93) | R2/R1 1.00 (1.00-1.00)
+flex/seat    n=400 R1: standalone 0.39 (0.37-0.41) residual 1.14 (1.08-1.20) fixed 0.95 (0.92-0.97) | R2: standalone 0.39 (0.37-0.41) residual 1.14 (1.09-1.20) fixed 0.95 (0.92-0.97) | R2/R1 1.00 (1.00-1.00)
+flex/vout    n=400 R1: standalone 4.28 (4.04-4.51) residual 4.88 (4.51-5.26) fixed 1.22 (1.18-1.25) | R2: standalone 0.72 (0.69-0.74) residual 0.82 (0.76-0.87) fixed 0.76 (0.73-0.80) | R2/R1 0.17 (0.16-0.18)
+flex/vin     n=400 R1: standalone 1.20 (1.13-1.27) residual 1.72 (1.62-1.82) fixed 1.31 (1.29-1.33) | R2: standalone 1.20 (1.13-1.27) residual 1.72 (1.62-1.82) fixed 1.31 (1.29-1.33) | R2/R1 1.00 (1.00-1.00)
+flex/qstep   n=400 R1: standalone 0.65 (0.63-0.68) residual 0.99 (0.97-1.01) fixed 0.97 (0.96-0.98) | R2: standalone 0.69 (0.67-0.72) residual 1.05 (1.03-1.07) fixed 0.96 (0.94-0.97) | R2/R1 1.06 (1.06-1.07)
+C1 {'servo/seat': (0.81, True), 'flex/seat': (0.392, True), 'flex/vout': (4.275, False)}
+C2 0.715 0.816 True
+C3 0.764 better
+secondary {'standalone': {'better': 6, 'worse': 3, 'equivalent': 0, 'inconclusive': 0}, 'residual': {'better': 4, 'worse': 4, 'equivalent': 0, 'inconclusive': 1}, 'fixed': {'better': 6, 'worse': 3, 'equivalent': 0, 'inconclusive': 0}} violations 0

@@ -1,0 +1,2 @@
+servo best standalone 0 [-12.961 -11.893  -9.103 -11.548 -11.252] | incumbent 0 [-12.89  -12.447 -11.798 -12.233 -12.118] | residual -12.833 {'alpha': 0.5, 'thr': 0.25, 'omega': 60.0, 'policy': 'priority', 'gate': True} | weights -12.872 (frozen -12.753) [3.66 0.01 0.   1.16 0.17] time 714
+flex best standalone 1 [-12.532 -12.853 -10.088 -12.051 -11.455] | incumbent 0 [-13.206 -12.959 -12.143 -12.533 -12.392] | residual -13.402 {'alpha': 0.2, 'thr': 0.18, 'omega': 120.0, 'policy': 'vote', 'gate': True} | weights -13.220 (frozen -13.200) [3.89 0.08 0.04 0.99 0.  ] time 1453

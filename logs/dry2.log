@@ -1,0 +1,58 @@
+stress 28 jobs
+0 dry_stress_unanimous_s0_median 3
+25 dry_stress_fault_rate3_s0_switch_matched 72
+done 80
+ablate 94 jobs
+0 dry_abl_tf_eta0 4
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "sim/experiments.py", line 107, in job
+    S = Sim(sc, b, rule, seed=seed, delay=extra.get('delay', 0), audit=aud).run().summary()
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "sim/sim.py", line 438, in run
+    d = self.step(rec=rec)
+  File "sim/sim.py", line 387, in step
+    d = decide(self.rule, ctx)
+  File "sim/sim.py", line 276, in decide
+    J = c["J_all"]()
+  File "sim/sim.py", line 370, in J_all
+    cache["J"] = self.audit.cost(est, cmd_q * p.U_RES, o["r"], o["rv"], o["ra_pre"][:, :self.audit.H])
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sim/core.py", line 482, in cost
+    pR = np.einsum("mia,bi->bma", self.G, ra_prev)                    # (B,M,2)
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (6,50,2)->(6,2,50) (20,26)->(20,newaxis,newaxis,26) 
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "sim/experiments.py", line 211, in <module>
+    for i, tag in enumerate(pool.imap_unordered(job, J)):
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (6,50,2)->(6,2,50) (20,26)->(20,newaxis,newaxis,26) 
+heldout 100 jobs
+0 dry_heldout_link_s0_student_solo0 2
+25 dry_heldout_link_s0_teacher_solo0 72
+50 dry_heldout_link_faults_s0_student_solo0 176
+75 dry_heldout_link_faults_s0_teacher_solo0 248
+done 344
+phase_link 160 jobs
+0 dry_phase_link_r0_d0_s0_dictator 2
+25 dry_phase_link_r0_d2_s0_appeal 67
+50 dry_phase_link_r1_d1_s0_dictator 139
+75 dry_phase_link_r1_d3_s0_appeal 205
+100 dry_phase_link_r2_d2_s0_dictator 272
+125 dry_phase_link_r3_d0_s0_appeal 336
+150 dry_phase_link_r3_d3_s0_dictator 404
+done 428
+phase 360 jobs
+0 dry_phase_servo_r0_d0_s0_dictator 2
+25 dry_phase_servo_r0_d2_s0_appeal 67

@@ -1,0 +1,18 @@
+test 400 jobs
+0 test_typical_s0_student_solo1 8
+25 test_typical_s1_student_solo1 154
+50 test_typical_s2_student_solo1 314
+75 test_typical_s0_teacher_solo1 467
+100 test_envelope_s0_student_solo1 632
+125 test_envelope_s1_student_solo1 782
+150 test_envelope_s2_student_solo1 934
+175 test_envelope_s0_teacher_solo1 1093
+200 test_typical_faults_s0_student_solo1 1270
+225 test_typical_faults_s1_student_solo1 1419
+250 test_typical_faults_s2_student_solo1 1570
+275 test_typical_faults_s0_teacher_solo1 1725
+300 test_envelope_faults_s0_student_solo1 1888
+325 test_envelope_faults_s1_student_solo1 2038
+350 test_envelope_faults_s2_student_solo1 2188
+375 test_envelope_faults_s0_teacher_solo1 2342
+done 2524

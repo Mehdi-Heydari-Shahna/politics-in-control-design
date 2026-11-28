@@ -1,0 +1,7 @@
+stress 120 jobs
+0 stress_noise_x2_s0_dictator 6
+25 stress_glitch_out_s0_selector 106
+50 stress_delay1_s0_vote 217
+75 stress_stale_seat_s0_selector 316
+100 stress_majority3_s0_vote 425
+done 517

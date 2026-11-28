@@ -1,0 +1,43 @@
+% Shared figure style. Seat colours: Wong (2011) palette subset.
+% Validated (dataviz validator, light surface): worst CVD pair tube-MPC/adaptive
+% dE 7.6 (deutan) -> secondary encoding is mandatory (line style + marker shape);
+% orange and purple are below 3:1 contrast -> always direct-label, always ship source data.
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,calc,fit,backgrounds,patterns,decorations.pathreplacing}
+\definecolor{sHinf}{HTML}{0072B2}   % H-infinity output feedback  (solid,      circle)
+\definecolor{sSMC}{HTML}{D55E00}    % sliding-mode tracking       (dashed,     square)
+\definecolor{sTMPC}{HTML}{009E73}   % tube MPC                    (dotted,     triangle)
+\definecolor{sADP}{HTML}{CC79A7}    % adaptive (Slotine-Li)       (dash-dot,   diamond)
+\definecolor{sDOB}{HTML}{E69F00}    % disturbance observer        (long dash,  pentagon)
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{rule}{HTML}{BDBDBD}
+\definecolor{panelbg}{HTML}{F5F5F3}
+\definecolor{verif}{HTML}{3A3A3A}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  every node/.style={font=\sffamily\scriptsize, text=ink},
+  lbl/.style={font=\sffamily\bfseries\small},
+  box/.style={draw=ink, line width=0.5pt, rounded corners=1.5pt, align=center, inner sep=3pt, fill=white},
+  softbox/.style={draw=rule, line width=0.5pt, rounded corners=1.5pt, align=center, inner sep=3pt, fill=panelbg},
+  flow/.style={->, line width=0.6pt, draw=ink},
+  fb/.style={->, line width=0.6pt, draw=muted, dashed},
+  proposal/.style={circle, draw=#1, fill=#1!18, line width=0.9pt, minimum size=6.0mm, inner sep=0pt},
+  ballot/.style={rectangle, draw=#1, fill=#1!18, line width=0.9pt, minimum size=3.4mm, inner sep=0pt},
+  petition/.style={regular polygon, regular polygon sides=3, draw=#1, fill=#1!18, line width=0.9pt, minimum size=4.6mm, inner sep=0pt},
+  auditnode/.style={diamond, draw=ink, fill=white, line width=0.8pt, aspect=1.6, align=center, inner sep=1.5pt},
+  verifier/.style={regular polygon, regular polygon sides=6, draw=verif, fill=verif!10, line width=1pt, align=center, inner sep=0.5pt, minimum size=17mm},
+  wire/.style={draw=muted, line width=0.4pt},
+  axisline/.style={draw=ink, line width=0.5pt},
+  sketch/.style={draw=muted, line width=0.6pt, dash pattern=on 2pt off 1.2pt},
+  note/.style={font=\sffamily\tiny, text=muted, align=left},
+  stamp/.style={font=\sffamily\bfseries\footnotesize, text=red!65!black, draw=red!65!black, line width=0.6pt, rounded corners=1pt, inner sep=2pt, fill=white, opacity=0.9, text opacity=1},
+}
+% A wireframe axis box: \wireaxes{name}{x0,y0}{w}{h}{x label}{y label}
+\newcommand{\wireaxes}[6]{%
+  \draw[axisline] (#2) coordinate (#1-o) -- ++(#3,0) coordinate (#1-x);
+  \draw[axisline] (#1-o) -- ++(0,#4) coordinate (#1-y);
+  \coordinate (#1-c) at ($(#1-o)+(0.5*#3,0.5*#4)$);
+  \coordinate (#1-tr) at ($(#1-o)+(#3,#4)$);
+  \node[note, below=1pt, align=center, text width=#3 cm] at ($(#1-o)!0.5!(#1-x)$) {#5};
+  \node[note, rotate=90, above=1pt, align=center, text width=#4 cm] at ($(#1-o)!0.5!(#1-y)$) {#6};
+}

@@ -1,0 +1,20 @@
+\par\smallskip{\footnotesize\setlength{\tabcolsep}{3pt}\noindent\begin{tabular}{@{}p{3.9cm}p{7.6cm}p{3.1cm}l@{}}\toprule
+Rule & Who holds authority at a sample & Fitted on development data & Audits\\\midrule
+Solo rulers (5) & one fixed seat & none & 0\\
+Best single seat & the solo ruler with the lowest development error & choice of seat & 0\\
+Equal vote & rank-score election, equal weights & none & 0\\
+Median; mean; trimmed mean & mid-value, mean, or mean of the middle three commands, if admitted & none & 0\\
+Plurality & each seat votes for the nearest admitted candidate & none & 0\\
+Fixed-weight vote & rank-score election with five fixed weights & weights (40 evaluations) & 0\\
+Context-weighted vote & rank-score election, weights from the gating network & gating network & 0\\
+Learned selector & most probable admitted seat of the gating network & gating network & 0\\
+Verified mixture & probability-weighted mean command, if admitted & gating network & 0\\
+\textbf{Equal vote + minority appeal} & election winner unless an audited petition is upheld & predictor; $\kappa$, $\eta$ & $\le2$\\
+Fixed-weight / context vote + appeal & the same appeal after a weighted election & as above & $\le2$\\
+Audited rotation & a persistent ruler; one other seat, in rotation, is audited against it and replaces it if better by a margin; no election & margin & $\le2$\\
+Random review & appeal with a random petition at random samples, matched frequency & none & $\le2$\\
+Runner-up-only review & appeal in which only the second-placed candidate may be heard & trigger & $\le2$\\
+Appeal, no burden of proof & appeal with $\eta=0$ & predictor & $\le2$\\
+Appeal at every sample & appeal with $\kappa=-\infty$ & predictor & $\le2$\\
+All-candidate audit & the admitted candidate with the lowest audit cost & none & 5\\
+Audit model as controller & the minimiser of the audit cost over the actuator range (41-point grid and parabola) & none & 41\\\bottomrule\end{tabular}}

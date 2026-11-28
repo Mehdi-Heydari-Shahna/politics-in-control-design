@@ -1,0 +1,7 @@
+test_evidence_sound PASS
+test_evidence_detects PASS
+test_flex_discretisation PASS
+test_fixed_incumbent_shares_audit PASS
+runs compared: 40 largest absolute difference in any stored metric: 0.0
+PASS
+8 passed in 21.31s

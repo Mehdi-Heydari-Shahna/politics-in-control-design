@@ -1,0 +1,109 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\input{figstyle}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+%% ------------------------------------------------------------------ panel a
+\node[lbl, anchor=north west] at (0,13.0) {a};
+\node[font=\sffamily\bfseries\scriptsize, anchor=north west] at (0.45,13.0) {Offline: five teachers, five students, one frozen bank};
+
+\foreach \c/\t/\y in {sHinf/{H$_\infty$}/11.95, sSMC/{SMC}/11.55, sTMPC/{tube MPC}/11.15, sADP/{adaptive}/10.75, sDOB/{DOB}/10.35}{
+  \node[draw=\c, fill=\c!15, line width=0.8pt, rounded corners=1pt, minimum width=1.75cm, minimum height=0.34cm, inner sep=1pt] at (1.25,\y) {\t};
+}
+\node[note, align=center] at (1.25,9.92) {frozen teachers\\(one per seat)};
+\node[box, text width=2.45cm] (lab) at (4.1,11.15) {\textbf{Label shared histories}\\teacher command for every seat on the same history};
+\node[box, text width=2.45cm] (fit) at (7.05,11.15) {\textbf{Fit five students}\\same recurrent learner, separate weights, equal budgets};
+\node[box, text width=2.75cm] (agg) at (10.15,11.15) {\textbf{Aggregate histories}\\student and mixed-policy rollouts, including recovery from unusual applied commands};
+\node[box, text width=1.6cm, line width=1pt] (frz) at (13.0,11.15) {\textbf{Freeze\\the bank}};
+\node[box, text width=2.5cm] (fid) at (15.95,11.15) {\textbf{Held-out fidelity tests}\\shared histories and closed loop};
+\draw[flow] (2.2,11.15) -- (lab);
+\draw[flow] (lab) -- (fit);
+\draw[flow] (fit) -- (agg);
+\draw[flow] (agg) -- (frz);
+\draw[flow] (frz) -- (fid);
+\draw[fb] (agg.north) to[out=150,in=30] node[note, above, pos=0.5] {relabel aggregated histories with every teacher} (lab.north);
+
+\node[softbox, text width=2.9cm] (dev) at (7.05,9.45) {separate development data\\(plants, loads, seeds)};
+\node[box, text width=4.1cm] (pol) at (11.6,9.45) {\textbf{Fit political rules}\\fixed weights, context network, petition predictor --- only \emph{after} the bank is frozen};
+\draw[flow] (dev) -- (pol);
+\draw[flow] (frz.south) -- (frz.south |- pol.north);
+\node[note, align=center] at (15.95,9.45) {one bank serves\\every constitution};
+
+\draw[rule, line width=0.5pt] (0,8.95) -- (18,8.95);
+
+%% ------------------------------------------------------------------ panel b
+\node[lbl, anchor=north west] at (0,8.85) {b};
+\node[font=\sffamily\bfseries\scriptsize, anchor=north west] at (0.45,8.85) {Deployed: one sample $k$};
+
+% measurement feedback along the top
+\node[box, text width=1.5cm] (plant) at (17.05,7.45) {\textbf{Actuator\\+ plant}};
+\draw[fb] (plant.north) -- (17.05,8.3) -- node[note, above, pos=0.5] {new measurements} (1.4,8.3) -- (1.4,6.75);
+
+% interface
+\node[box, text width=2.25cm, minimum height=2.7cm] (iface) at (1.4,5.35) {\textbf{Common interface}\\[2pt] reference preview $r_{k:k+p}$\\ measurements $y_k$ with time stamps\\ previous applied command $u_{k-1}$};
+
+% seats
+\foreach \i/\c/\t/\y in {1/sHinf/{H$_\infty$}/7.45, 2/sSMC/{SMC}/6.4, 3/sTMPC/{tMPC}/5.35, 4/sADP/{AD}/4.3, 5/sDOB/{DOB}/3.25}{
+  \node[draw=\c, line width=0.6pt, rounded corners=1pt, fill=white, minimum width=1.35cm, minimum height=0.62cm, align=center, inner sep=1pt] (mem\i) at (4.3,\y) {\tiny memory $m^{(\i)}_k$};
+  \node[proposal=\c] (p\i) at (5.75,\y) {\tiny\t};
+  \draw[flow] (mem\i) -- (p\i);
+  \draw[wire,->] (iface.east) -- (mem\i.west);
+}
+\node[note] at (5.0,8.02) {five learned seats};
+
+% verifier
+\node[verifier] (ver) at (7.75,5.35) {\tiny shared\\[-2pt]\tiny admission\\[-2pt]\tiny check};
+\foreach \i in {1,...,5}{ \draw[flow] (p\i.east) -- (ver); }
+\node[note, align=center] at (7.75,3.85) {one check for\\every constitution};
+
+% ballots and election
+\foreach \i/\c/\y in {1/sHinf/7.05, 2/sSMC/6.2, 3/sTMPC/5.35, 4/sADP/4.5, 5/sDOB/3.65}{
+  \node[ballot=\c] (b\i) at (9.45,\y) {};
+}
+\node[note, align=center] at (9.45,7.85) {ballots rank admitted\\candidates by distance};
+\draw[flow] (ver.east) -- node[note, above, pos=0.45] {admitted} (9.15,5.35);
+\node[box, text width=1.75cm] (elec) at (11.2,5.35) {\textbf{Rank-score election}\\equal votes};
+\foreach \i in {1,...,5}{ \draw[wire,->] (b\i.east) -- (elec.west); }
+\node[box, line width=1pt, text width=1.7cm] (inc) at (11.2,3.25) {\textbf{Incumbent} $w$\\provisional authority};
+\draw[flow] (elec) -- (inc);
+
+% petitions, predictor, audit
+\node[petition=sDOB] (t1) at (12.75,7.3) {};
+\node[petition=sADP] (t2) at (13.25,7.3) {};
+\node[note, align=center] at (12.95,8.0) {petitions from\\losing first choices};
+\draw[wire,->] (elec.north) |- (12.45,7.3);
+\node[box, text width=1.7cm] (pred) at (15.0,7.3) {\textbf{Predictor}\\causal, frozen;\\picks one petition};
+\draw[flow] (13.55,7.3) -- (pred);
+\node[auditnode, minimum width=1.5cm, minimum height=0.95cm] (aud) at (15.0,5.35) {\tiny\textbf{audit}};
+\node[note, align=right, anchor=east] at (14.85,4.45) {hear $c$ if its score $>\kappa$;\\the challenger governs\\iff $J(c)+\eta\le J(w)$};
+\draw[flow] (pred) -- (aud);
+\draw[flow] (inc.east) -| node[note, below, pos=0.3] {default: incumbent $w$} (aud.south);
+
+% applied, backup
+\node[box, line width=1.1pt, text width=1.5cm] (app) at (17.05,5.35) {\textbf{Applied}\\$u_k\in\{c,w\}$};
+\draw[flow] (aud.east) -- (app.west);
+\draw[flow] (app) -- (plant);
+\node[softbox, text width=1.5cm] (bk) at (17.05,3.25) {certified backup};
+\draw[fb] (bk) -- (app);
+\node[note, align=center] at (17.05,2.55) {if no candidate\\is admitted};
+
+% applied command back to every memory
+\draw[draw=ink, line width=1.2pt] (app.east) -- (17.95,5.35) -- (17.95,1.45) -- (3.3,1.45) -- (3.3,7.45);
+\foreach \i in {1,...,5}{ \draw[draw=ink, line width=0.9pt, ->] (3.3,0 |- mem\i) -- (mem\i.west); }
+\node[note, anchor=west, fill=white, inner sep=1pt] at (5.4,1.45) {the applied command, whoever proposed it, updates every seat's estimator, integrator, adaptive law and MPC memory};
+
+%% ------------------------------------------------------------------ legend / credits
+\draw[rule, line width=0.5pt] (0,0.85) -- (18,0.85);
+\node[proposal=muted, minimum size=3.6mm] at (0.35,0.4) {}; \node[note, anchor=west] at (0.6,0.4) {proposal};
+\node[ballot=muted] at (2.1,0.4) {}; \node[note, anchor=west] at (2.35,0.4) {ballot};
+\node[petition=muted, minimum size=3.6mm] at (3.65,0.38) {}; \node[note, anchor=west] at (3.9,0.4) {petition};
+\node[auditnode, minimum width=0.55cm, minimum height=0.35cm, inner sep=0pt] at (5.35,0.4) {}; \node[note, anchor=west] at (5.7,0.4) {audit};
+\node[verifier, minimum size=5mm, inner sep=0pt] at (7.05,0.4) {}; \node[note, anchor=west] at (7.4,0.4) {shared verifier};
+\node[note, anchor=west, text width=9.1cm] at (8.85,0.38) {Seats implement specified designs: H$_\infty$ output feedback (Doyle, Glover, Khargonekar \& Francis); sliding-mode tracking (Utkin); tube MPC (Mayne, Seron \& Rakovi\'c); adaptive tracking (Slotine \& Li); disturbance-observer-based tracking (Ohnishi, Shibata \& Murakami).};
+\end{tikzpicture}
+\end{document}

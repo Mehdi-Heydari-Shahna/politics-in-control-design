@@ -1,0 +1,10 @@
+heldout 200 jobs
+0 heldout_link_s0_student_solo0 9
+25 heldout_link_s1_student_solo1 155
+50 heldout_link_s2_student_solo1 308
+75 heldout_link_s0_teacher_solo1 474
+100 heldout_link_faults_s0_student_solo1 642
+125 heldout_link_faults_s1_student_solo1 797
+150 heldout_link_faults_s2_student_solo1 957
+175 heldout_link_faults_s0_teacher_solo1 1118
+done 1298

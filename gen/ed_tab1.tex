@@ -1,0 +1,9 @@
+\par\smallskip{\footnotesize\setlength{\tabcolsep}{3pt}\noindent\begin{tabular}{@{}p{2.0cm}p{2.5cm}p{3.9cm}p{3.9cm}p{3.5cm}@{}}\toprule
+Seat & Source design & Implementation & Release check passed & Source guarantee retained\\\midrule
+\Hinf{} output feedback & Doyle, Glover, Khargonekar \& Francis & two-Riccati central controller, observer form, leaky-integrator weight & closed-loop norm 9.32 $<\gamma=$ 11.14; LQG limit as $\gamma\to\infty$ & norm bound: continuous linear model only\\
+Sliding mode & Utkin; Slotine \& Sastry & integral surface, boundary layer, conditional integration & switching term saturates at $k$ outside the layer & reaching and invariance: not claimed after sampling and saturation\\
+Tube MPC & Mayne, Seron \& Rakovi\'c & invariant parallelotope tube, tightened constraints, horizon 10, load observer & tube invariance on 20{,}000 samples; solver within one count in $\ge99.5\%$ & tube invariance holds; recursive feasibility not claimed\\
+Adaptive & Slotine \& Li & regressor in inertia, friction and load; projection & reduces to feedforward plus PD at zero adaptation gain & boundedness of estimates by projection; convergence not claimed\\
+Disturbance observer & Ohnishi, Shibata \& Murakami & first-order load estimate from applied command; PD tracking & step load estimated as $d_0(1-e^{-gt})$ to $10^{-9}$ & estimate exact for held loads on the nominal model\\\bottomrule\end{tabular}}
+
+\smallskip\noindent{\footnotesize All seats: nominal model, sampled at 2\,ms, saturation at the torque limit, memories driven by the applied command, integral states with back-calculation (20\,ms), 33 tuning configurations each (tuned values in Supplementary Table~S2).}

@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX build files
+*.aux
+*.log
+!logs/*.log
+*.out
+*.toc
+*.synctex.gz

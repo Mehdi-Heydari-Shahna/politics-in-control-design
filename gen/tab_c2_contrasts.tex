@@ -1,0 +1,19 @@
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Second study: error ratio (95\% interval) of the weighted audit to each pre-specified comparator in every cell, original controllers. R1, frozen first-study rule; R2, the same rule with the evidence test. Values below 1 favour the rule. The primary cell is marked $\ast$. Each interval uses its own bootstrap draw, so identical contrasts can differ in the last digit.}
+\label{tab:c2contrasts}
+\begin{tabular}{llcccccc}\toprule
+ & & \multicolumn{3}{c}{R1 relative to} & \multicolumn{3}{c}{R2 relative to} \\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Plant & Faults & standalone & residual sup. & fixed incumbent & standalone & residual sup. & fixed incumbent \\\midrule
+Rigid servo & none & 0.76 (0.75--0.77) & 0.72 (0.71--0.73) & 0.96 (0.95--0.96) & 0.76 (0.75--0.77) & 0.72 (0.71--0.73) & 0.96 (0.95--0.96) \\
+ & seat & 0.81 (0.79--0.83) & 0.80 (0.77--0.83) & 0.97 (0.96--0.99) & 0.81 (0.79--0.83) & 0.80 (0.77--0.83) & 0.97 (0.96--0.99) \\
+ & seat + velocity, beyond bound & 5.38 (5.06--5.69) & 4.14 (3.87--4.42) & 1.20 (1.17--1.23) & 1.31 (1.24--1.38) & 1.01 (0.96--1.06) & 1.31 (1.25--1.38) \\
+ & seat + velocity, inside bound & 1.76 (1.69--1.84) & 1.66 (1.58--1.74) & 1.21 (1.19--1.23) & 1.76 (1.69--1.84) & 1.66 (1.58--1.74) & 1.21 (1.19--1.23) \\
+ & seat + encoder offset & 0.88 (0.87--0.90) & 0.86 (0.84--0.88) & 0.98 (0.97--0.99) & 0.93 (0.92--0.95) & 0.90 (0.88--0.93) & 0.97 (0.96--0.98) \\
+\addlinespace[3pt]
+Two-mass drive & none & 0.40 (0.38--0.41) & 0.74 (0.73--0.75) & 0.92 (0.92--0.93) & 0.40 (0.38--0.41) & 0.74 (0.73--0.75) & 0.92 (0.92--0.93) \\
+ & seat & 0.39 (0.37--0.41) & 1.14 (1.08--1.20) & 0.95 (0.92--0.97) & 0.39 (0.37--0.41) & 1.14 (1.09--1.20) & 0.95 (0.92--0.97) \\
+ & seat + velocity, beyond bound$^\ast$ & 4.28 (4.04--4.51) & 4.88 (4.51--5.26) & 1.22 (1.18--1.25) & 0.72 (0.69--0.74) & 0.82 (0.76--0.87) & 0.76 (0.73--0.80) \\
+ & seat + velocity, inside bound & 1.20 (1.13--1.27) & 1.72 (1.62--1.82) & 1.31 (1.29--1.33) & 1.20 (1.13--1.27) & 1.72 (1.62--1.82) & 1.31 (1.29--1.33) \\
+ & seat + encoder offset & 0.65 (0.63--0.68) & 0.99 (0.97--1.01) & 0.97 (0.96--0.98) & 0.69 (0.67--0.72) & 1.05 (1.03--1.07) & 0.96 (0.94--0.97) \\
+\addlinespace[3pt]
+\bottomrule\end{tabular}\end{table}

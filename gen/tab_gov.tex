@@ -1,0 +1,8 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Political components selected on development data, by training replicate. Weights are in seat order (\Hinf, sliding mode, tube MPC, adaptive, disturbance observer). $\eta$ and the rotation margin are in $10^{-6}$\,rad$^2$. Predictor quality: correlation with, and sign agreement with, the paired-branch advantage on the fitting data; gating loss is cross-entropy on held-out labels ($\ln5=1.61$ is chance).}\label{tab:gov}
+\begin{tabular}{@{}llp{4.0cm}lllllll@{}}\toprule
+Rep. & Best seat & Fixed weights & $\kappa$ & $\eta$ & Heard (\%) & Margin & Corr. & Sign (\%) & Gate\\\midrule
+0 & \Hinf & 2.85 / 0.42 / 1.02 / 0.15 / 0.55 & $-\infty$ & 0 & 100 & 0 & 0.71 & 64 & 1.53\\
+1 & \Hinf & 3.58 / 0.00 / 1.36 / 0.01 / 0.05 & $-\infty$ & 0 & 100 & 30 & 0.71 & 63 & 1.54\\
+2 & \Hinf & 2.99 / 0.00 / 1.98 / 0.00 / 0.03 & $-\infty$ & 10 & 100 & 30 & 0.73 & 64 & 1.52\\\bottomrule
+\end{tabular}\end{table}

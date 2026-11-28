@@ -1,0 +1,195 @@
+{
+ "n_episodes": 400,
+ "cells": {
+  "flex/none": {
+   "n": 800000,
+   "fb": 0,
+   "fb_disq": 0,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 0,
+   "fault4": 0,
+   "src_not4": 345224,
+   "heard": 800000,
+   "upheld": 345224,
+   "fb_upheld": 0,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "flex/qstep": {
+   "n": 800000,
+   "fb": 29717,
+   "fb_disq": 29717,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 26293,
+   "fault4": 27975,
+   "src_not4": 362966,
+   "heard": 778517,
+   "upheld": 340535,
+   "fb_upheld": 7286,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "flex/seat": {
+   "n": 800000,
+   "fb": 28508,
+   "fb_disq": 28508,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 25564,
+   "fault4": 27174,
+   "src_not4": 358744,
+   "heard": 778480,
+   "upheld": 337183,
+   "fb_upheld": 6947,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "flex/vin": {
+   "n": 800000,
+   "fb": 27222,
+   "fb_disq": 27222,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 24382,
+   "fault4": 25808,
+   "src_not4": 363903,
+   "heard": 779248,
+   "upheld": 342722,
+   "fb_upheld": 6041,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "flex/vout": {
+   "n": 800000,
+   "fb": 28699,
+   "fb_disq": 28699,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 24823,
+   "fault4": 26903,
+   "src_not4": 365748,
+   "heard": 778951,
+   "upheld": 344046,
+   "fb_upheld": 6997,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "servo/none": {
+   "n": 800000,
+   "fb": 289,
+   "fb_disq": 289,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 0,
+   "fault4": 0,
+   "src_not4": 339293,
+   "heard": 799889,
+   "upheld": 339123,
+   "fb_upheld": 119,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "servo/qstep": {
+   "n": 800000,
+   "fb": 23319,
+   "fb_disq": 23319,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 21248,
+   "fault4": 25785,
+   "src_not4": 354306,
+   "heard": 783610,
+   "upheld": 337917,
+   "fb_upheld": 6930,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "servo/seat": {
+   "n": 800000,
+   "fb": 23045,
+   "fb_disq": 23045,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 21248,
+   "fault4": 26436,
+   "src_not4": 354318,
+   "heard": 784336,
+   "upheld": 338030,
+   "fb_upheld": 6757,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "servo/vin": {
+   "n": 800000,
+   "fb": 24797,
+   "fb_disq": 24797,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 22539,
+   "fault4": 26766,
+   "src_not4": 356741,
+   "heard": 783739,
+   "upheld": 340064,
+   "fb_upheld": 8120,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  },
+  "servo/vout": {
+   "n": 800000,
+   "fb": 25703,
+   "fb_disq": 25703,
+   "fb_notadm": 0,
+   "fb_abst": 0,
+   "fb_nocand": 0,
+   "fb_fault4": 22685,
+   "fault4": 28570,
+   "src_not4": 357502,
+   "heard": 780452,
+   "upheld": 338813,
+   "fb_upheld": 7014,
+   "reproduces_stored": {
+    "identical": true,
+    "max_abs_difference": 0.0,
+    "n_fields": 25
+   }
+  }
+ }
+}

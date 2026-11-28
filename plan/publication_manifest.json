@@ -1,0 +1,221 @@
+{
+ "published_utc": "2026-11-28T12:30:45Z",
+ "note": "Hashes of the published files. For every file listed in a frozen manifest whose published hash differs from the frozen one, \"status\" gives the reason. \"normalized_lines\" lists, per file, the lines in which the absolute path of the directory where the studies were run was replaced by the repository directory at publication (plan/deviations.md, 27 Nov 2026).",
+ "normalized_lines": {
+  "pipeline.sh": [
+   3
+  ],
+  "run_locked.sh": [
+   2
+  ],
+  "scripts/boundary_margin.py": [
+   11
+  ],
+  "scripts/build_csm.py": [
+   4
+  ],
+  "scripts/freeze_confirm.py": [
+   4
+  ],
+  "scripts/gate1_report.py": [
+   5,
+   10
+  ],
+  "scripts/make_confirm_plan.py": [
+   3,
+   6,
+   132
+  ],
+  "scripts/make_gate1_plan.py": [
+   3,
+   5
+  ],
+  "scripts/make_tex.py": [
+   7,
+   15,
+   17,
+   238
+  ],
+  "scripts/make_tex_confirm.py": [
+   7,
+   12
+  ],
+  "scripts/make_tex_gate1.py": [
+   3
+  ],
+  "scripts/sens_backcalc.py": [
+   7
+  ],
+  "scripts/sens_selffed.py": [
+   13
+  ],
+  "sim/analysis.py": [
+   7
+  ],
+  "sim/confirm.py": [
+   23,
+   32,
+   378
+  ],
+  "sim/confirm_analysis.py": [
+   11
+  ],
+  "sim/confirm_figures.py": [
+   5,
+   15
+  ],
+  "sim/confirm_special.py": [
+   10
+  ],
+  "sim/csm_figures.py": [
+   4,
+   11
+  ],
+  "sim/experiments.py": [
+   9,
+   15
+  ],
+  "sim/figures.py": [
+   5,
+   17
+  ],
+  "sim/gate1.py": [
+   20,
+   192
+  ],
+  "sim/gate1_analysis.py": [
+   6
+  ],
+  "sim/gov.py": [
+   12,
+   20
+  ],
+  "sim/special.py": [
+   7,
+   17
+  ],
+  "sim/students.py": [
+   10,
+   19,
+   154
+  ],
+  "sim/tune_teachers.py": [
+   6,
+   45
+  ],
+  "tests/test_confirm.py": [
+   4
+  ],
+  "tests/test_core.py": [
+   4,
+   120,
+   165
+  ],
+  "tests/test_intersample.py": [
+   6
+  ],
+  "tests/test_regression.py": [
+   4,
+   10
+  ]
+ },
+ "status": {
+  "plan/manifest.json": {
+   "sim/analysis.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/experiments.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/figures.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/gov.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/sim.py": "changed after this freeze, as logged in plan/deviations.md",
+   "sim/special.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/students.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/tune_teachers.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_core.py": "root path replaced at publication; otherwise identical to the frozen file"
+  },
+  "plan/confirm_manifest.json": {
+   "sim/analysis.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm_analysis.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm_figures.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/confirm_special.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/experiments.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/figures.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/gov.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/sim.py": "changed after this freeze, as logged in plan/deviations.md",
+   "sim/special.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/students.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/tune_teachers.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_core.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_regression.py": "root path replaced at publication; otherwise identical to the frozen file"
+  },
+  "plan/gate1_manifest.json": {
+   "sim/analysis.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm_analysis.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/confirm_figures.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/confirm_special.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/experiments.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/figures.py": "changed after this freeze, as logged in plan/deviations.md; root path replaced at publication",
+   "sim/gate1.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/gate1_analysis.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/gov.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/special.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/students.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "sim/tune_teachers.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_confirm.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_core.py": "root path replaced at publication; otherwise identical to the frozen file",
+   "tests/test_regression.py": "root path replaced at publication; otherwise identical to the frozen file"
+  }
+ },
+ "sha256": {
+  "constitution_ref/__init__.py": "e2a8ab586cffb9aa7cc641a8ac9afd644f82bea6e21887d0b942ef17c5c641b2",
+  "constitution_ref/appeal.py": "2b54324e9b63d699e3f0009f7d45d144b0aa98f0db48720a7268527062f5c901",
+  "constitution_ref/certificates.py": "2a34414decddecd2815c3c987f92560611c823aac176f282b5824550d73382eb",
+  "constitution_ref/election.py": "145d58c4403130a60fcd33c311f79b0e62e909b0434d33ede2416c57da623875",
+  "pipeline.sh": "29e5d9a98722a90a633c2f8b61a408cd621469160e35d48a18e41c7f98ee2eb0",
+  "plan/first_study_frozen/sim.py": "b1bf327c64de821108c7a4ddc9b8ade89c6ad2c69b83fa0e06b4a1e193c0227e",
+  "plan/first_study_frozen/sim_second_study.py": "bf4bcb0cd74a2d78602286e89ffdbe532fd3e69d968be093e5aee28c6bfdba0a",
+  "run_locked.sh": "a9235f7fde97190b67641a7daa4343ce7384e40087ece33ed44c86c794493869",
+  "scripts/boundary_margin.py": "c924b95e291cac5dc48b540da152f0b3906093d52ea73724685b27100df29000",
+  "scripts/build_csm.py": "3333c1c1188eca48fb71f3dcc54503ddd3e4797b9045802a12de3d0630a84f7a",
+  "scripts/freeze_confirm.py": "77034c510d109acbb6eb7b74a006be45cd9b7386ee236cef5308cec9c52206b9",
+  "scripts/gate1_edge_cases.py": "9d4b2de131a4408ab7fa65d383a7285bcdc556e8cadb844a2c4e90d19f5889ab",
+  "scripts/gate1_fallback.py": "41d532f5e8b5953d3160f953a43e84279d0876466a65fa6b6f3548f1d5fc5458",
+  "scripts/gate1_repair_error.py": "70cace6817832123c07cb1748f4227756a335f707a35b75cfdf26e3eef212ae6",
+  "scripts/gate1_report.py": "fb31facdd4d69179805a0d73b640658065aa8ad7436be8fa0032ef2c3efc5524",
+  "scripts/gate1_timing.py": "d5e69c0539b64518331afacf3444a04220a5c97df96fb2d85cc3c538212f3b76",
+  "scripts/make_confirm_plan.py": "7af28e06ff25c342bf8c0f5d85cd584ca07d65cfc90d573db81cf26d123369ce",
+  "scripts/make_gate1_plan.py": "2be912c2d17c3d60a1260b2b5ec9129e5bb0ee416e0a546ba24756021fb1b6ef",
+  "scripts/make_tex.py": "c63920886be2f118636b47df3c70dd029abf826b6db134306f036325c43df117",
+  "scripts/make_tex_confirm.py": "a94e04e7dfbea1fc4bbdc215f2a8ac73fdbeed627ee7d65403b33c0f88488a53",
+  "scripts/make_tex_gate1.py": "106b7af4f1864208321f1db2ce3ca64152ec3df4fa44efc6756d885b41558e5b",
+  "scripts/make_tex_revision.py": "8ac3d7cc08f47fcc53c602b4e2fe7a333452d04fee407ef2007212bde5860452",
+  "scripts/references.py": "3155b8b6540630d6697e1e274ac980a054d9228455a28e75210f542e6e12aace",
+  "scripts/sens_backcalc.py": "e63572551f7a49f719633358101afb171bef196f8247dd5992252ab3afb38c25",
+  "scripts/sens_selffed.py": "7530e175aa381a766a82b137b8b9425fd3561cd8a37298eab872d50dc0eb199b",
+  "scripts/verify_manifests.py": "50e3dd851dd2cb74220f708dc81303fe865b45f248503c4756bb2be084e63da4",
+  "sim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sim/analysis.py": "db12d74020b18d4c18aa3eccfe74be82c5c269ad6dd9a36607480db136587260",
+  "sim/confirm.py": "9afbfe59edf3cb76513f2f2459325bd015d7e9e698c69ff1bd29faf61bcade64",
+  "sim/confirm_analysis.py": "50d5608f12f9de393b1a27e2f3f9848e5a1ca494cd38d422a15605172e25238c",
+  "sim/confirm_figures.py": "96bc0f02db3c017aeb19cc84193bacd9950889923504a30240e18a772ecdcbbc",
+  "sim/confirm_special.py": "836da6984270ae79eadcf47d2eb46dc39c39b121f48c097143ce9d09da2acd59",
+  "sim/core.py": "6ee11494a958dbf72406f69e3ef72f3f034d468cfa34e1093fb5f9faacea6344",
+  "sim/csm_figures.py": "745989405879e0693939b0d8caad6f1d26a7215f25c3eb33a76ff09965e960c0",
+  "sim/experiments.py": "c19812aa355f9c9ecb8afe225fd8a682b48808547e8ee6df9d071458ddb245e2",
+  "sim/figures.py": "a8933973f8f14a9ad8e2d451d7d43a52af75ea87ba38c21ae59eaac876965902",
+  "sim/gate1.py": "34fa53ccd6500de29764472837fcd2290e06e59d4c6f64141a96e4b38b2f424d",
+  "sim/gate1_analysis.py": "269e35068e263f3a231757fed0636074e769975bc6240931c1f63b0b781fc417",
+  "sim/gov.py": "d5046e0e60d5762e2a95574e166a68daf823352e585601af3ec593f2622f3ccc",
+  "sim/labels.py": "5f2233af8a07fd79e8b8f6fc27c6b0ea7a50df28cb8820c4e6f7da76629901c6",
+  "sim/sim.py": "b05c5231ae87b63939ab1270546c7d32e7d5f41471c627feb13b072ea7605424",
+  "sim/special.py": "cb5a1f180c250494f849a3e3caccf12be36727bebdc092ec6892d6c5d0051021",
+  "sim/students.py": "ca31aa5858b872dbb47538bc0ca1dc6bce49a7c9ea38a63d216be0c7ecffabbe",
+  "sim/teachers.py": "3f05d231839fd65d7a36e50c106f6f295952dc74d467b43501a8f3746419f32a",
+  "sim/tune_teachers.py": "4b9916bdbd6c63d96248f801bb49269660d8b1da54c67a8542056d86d93bbfcb",
+  "tests/test_confirm.py": "2ae0294ac1f7af3b25c477dbe5072ae53b41884ae6f66b1d46ce4dce9df289d0",
+  "tests/test_core.py": "33e4f47082e246e6e67ecea68be432249e670015bda898e4b8d61af4a63d06f3",
+  "tests/test_edge_cases.py": "f07e1de9d9b29d9705c9b46dfae829fe5d7d08f22c18e523f3d7a89669127cf8",
+  "tests/test_intersample.py": "36e0114ef82b8f3bb5a827b2d3727834b5c5694333280a247d5706becab41798",
+  "tests/test_regression.py": "05b8aac0ea66d9f973f757e0e351da0430a92800948c9df5bc9b4568b767d147"
+ }
+}

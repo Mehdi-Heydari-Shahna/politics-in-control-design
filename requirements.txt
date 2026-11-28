@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+torch
+pytest
+pillow
+pikepdf  # optional: stores the photographs of the figure PDFs as JPEG

@@ -1,0 +1,1765 @@
+\makeatletter
+\newcommand{\val}[1]{\@ifundefined{val@#1}{\textbf{[MISSING:\detokenize{#1}]}}{\csname val@#1\endcsname}}
+\expandafter\def\csname val@nv_sig\endcsname{0.02}
+\expandafter\def\csname val@preview\endcsname{25}
+\expandafter\def\csname val@hid\endcsname{32}
+\expandafter\def\csname val@sin\endcsname{12}
+\expandafter\def\csname val@ncell\endcsname{6}
+\expandafter\def\csname val@nfeat\endcsname{40}
+\expandafter\def\csname val@ab\endcsname{429}
+\expandafter\def\csname val@as\endcsname{2000}
+\expandafter\def\csname val@dv\endcsname{4.0}
+\expandafter\def\csname val@dh\endcsname{0.257}
+\expandafter\def\csname val@psiV\endcsname{0.507}
+\expandafter\def\csname val@hinf_norm\endcsname{9.32}
+\expandafter\def\csname val@hinf_gamma\endcsname{11.14}
+\expandafter\def\csname val@n_rivals\endcsname{13}
+\expandafter\def\csname val@n_seeds\endcsname{3}
+\expandafter\def\csname val@n_episodes\endcsname{600}
+\expandafter\def\csname val@n_per_cond\endcsname{150}
+\expandafter\def\csname val@n_samples_m\endcsname{3.6}
+\expandafter\def\csname val@backup_share\endcsname{0.000}
+\expandafter\def\csname val@vote_vs_median_pct\endcsname{4}
+\expandafter\def\csname val@c_dictator\endcsname{0.78 (0.75--0.80)}
+\expandafter\def\csname val@r_dictator\endcsname{0.78}
+\expandafter\def\csname val@red_dictator\endcsname{22}
+\expandafter\def\csname val@ci_dictator\endcsname{0.75--0.80}
+\expandafter\def\csname val@fold_dictator\endcsname{1.3}
+\expandafter\def\csname val@teach_dictator\endcsname{0.77}
+\expandafter\def\csname val@arith_dictator\endcsname{0.78}
+\expandafter\def\csname val@p90_dictator\endcsname{0.77}
+\expandafter\def\csname val@c_dictator_typical\endcsname{0.89 (0.88--0.91)}
+\expandafter\def\csname val@r_dictator_typical\endcsname{0.89}
+\expandafter\def\csname val@c_dictator_envelope\endcsname{0.79 (0.78--0.80)}
+\expandafter\def\csname val@r_dictator_envelope\endcsname{0.79}
+\expandafter\def\csname val@c_dictator_typical_faults\endcsname{0.71 (0.65--0.78)}
+\expandafter\def\csname val@r_dictator_typical_faults\endcsname{0.71}
+\expandafter\def\csname val@c_dictator_envelope_faults\endcsname{0.72 (0.68--0.77)}
+\expandafter\def\csname val@r_dictator_envelope_faults\endcsname{0.72}
+\expandafter\def\csname val@seedrange_dictator\endcsname{0.76--0.79}
+\expandafter\def\csname val@c_vote\endcsname{0.49 (0.47--0.51)}
+\expandafter\def\csname val@r_vote\endcsname{0.49}
+\expandafter\def\csname val@red_vote\endcsname{51}
+\expandafter\def\csname val@ci_vote\endcsname{0.47--0.51}
+\expandafter\def\csname val@fold_vote\endcsname{2.0}
+\expandafter\def\csname val@teach_vote\endcsname{0.49}
+\expandafter\def\csname val@arith_vote\endcsname{0.37}
+\expandafter\def\csname val@p90_vote\endcsname{0.29}
+\expandafter\def\csname val@c_vote_typical\endcsname{0.72 (0.71--0.74)}
+\expandafter\def\csname val@r_vote_typical\endcsname{0.72}
+\expandafter\def\csname val@c_vote_envelope\endcsname{0.61 (0.60--0.62)}
+\expandafter\def\csname val@r_vote_envelope\endcsname{0.61}
+\expandafter\def\csname val@c_vote_typical_faults\endcsname{0.36 (0.33--0.40)}
+\expandafter\def\csname val@r_vote_typical_faults\endcsname{0.36}
+\expandafter\def\csname val@c_vote_envelope_faults\endcsname{0.36 (0.34--0.39)}
+\expandafter\def\csname val@r_vote_envelope_faults\endcsname{0.36}
+\expandafter\def\csname val@seedrange_vote\endcsname{0.48--0.50}
+\expandafter\def\csname val@c_median\endcsname{0.51 (0.49--0.53)}
+\expandafter\def\csname val@r_median\endcsname{0.51}
+\expandafter\def\csname val@red_median\endcsname{49}
+\expandafter\def\csname val@ci_median\endcsname{0.49--0.53}
+\expandafter\def\csname val@fold_median\endcsname{2.0}
+\expandafter\def\csname val@teach_median\endcsname{0.51}
+\expandafter\def\csname val@arith_median\endcsname{0.40}
+\expandafter\def\csname val@p90_median\endcsname{0.31}
+\expandafter\def\csname val@c_median_typical\endcsname{0.73 (0.72--0.75)}
+\expandafter\def\csname val@r_median_typical\endcsname{0.73}
+\expandafter\def\csname val@c_median_envelope\endcsname{0.61 (0.60--0.62)}
+\expandafter\def\csname val@r_median_envelope\endcsname{0.61}
+\expandafter\def\csname val@c_median_typical_faults\endcsname{0.39 (0.35--0.43)}
+\expandafter\def\csname val@r_median_typical_faults\endcsname{0.39}
+\expandafter\def\csname val@c_median_envelope_faults\endcsname{0.38 (0.36--0.41)}
+\expandafter\def\csname val@r_median_envelope_faults\endcsname{0.38}
+\expandafter\def\csname val@seedrange_median\endcsname{0.49--0.52}
+\expandafter\def\csname val@c_mean\endcsname{0.46 (0.45--0.47)}
+\expandafter\def\csname val@r_mean\endcsname{0.46}
+\expandafter\def\csname val@red_mean\endcsname{54}
+\expandafter\def\csname val@ci_mean\endcsname{0.45--0.47}
+\expandafter\def\csname val@fold_mean\endcsname{2.2}
+\expandafter\def\csname val@teach_mean\endcsname{0.46}
+\expandafter\def\csname val@arith_mean\endcsname{0.43}
+\expandafter\def\csname val@p90_mean\endcsname{0.37}
+\expandafter\def\csname val@c_mean_typical\endcsname{0.63 (0.61--0.65)}
+\expandafter\def\csname val@r_mean_typical\endcsname{0.63}
+\expandafter\def\csname val@c_mean_envelope\endcsname{0.49 (0.48--0.51)}
+\expandafter\def\csname val@r_mean_envelope\endcsname{0.49}
+\expandafter\def\csname val@c_mean_typical_faults\endcsname{0.38 (0.37--0.40)}
+\expandafter\def\csname val@r_mean_typical_faults\endcsname{0.38}
+\expandafter\def\csname val@c_mean_envelope_faults\endcsname{0.39 (0.38--0.40)}
+\expandafter\def\csname val@r_mean_envelope_faults\endcsname{0.39}
+\expandafter\def\csname val@seedrange_mean\endcsname{0.45--0.47}
+\expandafter\def\csname val@c_trimmed\endcsname{0.48 (0.47--0.49)}
+\expandafter\def\csname val@r_trimmed\endcsname{0.48}
+\expandafter\def\csname val@red_trimmed\endcsname{52}
+\expandafter\def\csname val@ci_trimmed\endcsname{0.47--0.49}
+\expandafter\def\csname val@fold_trimmed\endcsname{2.1}
+\expandafter\def\csname val@teach_trimmed\endcsname{0.48}
+\expandafter\def\csname val@arith_trimmed\endcsname{0.41}
+\expandafter\def\csname val@p90_trimmed\endcsname{0.34}
+\expandafter\def\csname val@c_trimmed_typical\endcsname{0.64 (0.62--0.66)}
+\expandafter\def\csname val@r_trimmed_typical\endcsname{0.64}
+\expandafter\def\csname val@c_trimmed_envelope\endcsname{0.51 (0.50--0.52)}
+\expandafter\def\csname val@r_trimmed_envelope\endcsname{0.51}
+\expandafter\def\csname val@c_trimmed_typical_faults\endcsname{0.41 (0.38--0.44)}
+\expandafter\def\csname val@r_trimmed_typical_faults\endcsname{0.41}
+\expandafter\def\csname val@c_trimmed_envelope_faults\endcsname{0.39 (0.37--0.41)}
+\expandafter\def\csname val@r_trimmed_envelope_faults\endcsname{0.39}
+\expandafter\def\csname val@seedrange_trimmed\endcsname{0.47--0.49}
+\expandafter\def\csname val@c_plurality\endcsname{0.20 (0.19--0.20)}
+\expandafter\def\csname val@r_plurality\endcsname{0.20}
+\expandafter\def\csname val@red_plurality\endcsname{80}
+\expandafter\def\csname val@ci_plurality\endcsname{0.19--0.20}
+\expandafter\def\csname val@fold_plurality\endcsname{5.1}
+\expandafter\def\csname val@teach_plurality\endcsname{0.20}
+\expandafter\def\csname val@arith_plurality\endcsname{0.14}
+\expandafter\def\csname val@p90_plurality\endcsname{0.13}
+\expandafter\def\csname val@c_plurality_typical\endcsname{0.28 (0.27--0.30)}
+\expandafter\def\csname val@r_plurality_typical\endcsname{0.28}
+\expandafter\def\csname val@c_plurality_envelope\endcsname{0.20 (0.20--0.21)}
+\expandafter\def\csname val@r_plurality_envelope\endcsname{0.20}
+\expandafter\def\csname val@c_plurality_typical_faults\endcsname{0.17 (0.15--0.18)}
+\expandafter\def\csname val@r_plurality_typical_faults\endcsname{0.17}
+\expandafter\def\csname val@c_plurality_envelope_faults\endcsname{0.15 (0.14--0.16)}
+\expandafter\def\csname val@r_plurality_envelope_faults\endcsname{0.15}
+\expandafter\def\csname val@seedrange_plurality\endcsname{0.19--0.20}
+\expandafter\def\csname val@c_republic\endcsname{0.79 (0.78--0.80)}
+\expandafter\def\csname val@r_republic\endcsname{0.79}
+\expandafter\def\csname val@red_republic\endcsname{21}
+\expandafter\def\csname val@ci_republic\endcsname{0.78--0.80}
+\expandafter\def\csname val@fold_republic\endcsname{1.3}
+\expandafter\def\csname val@teach_republic\endcsname{0.77}
+\expandafter\def\csname val@arith_republic\endcsname{0.79}
+\expandafter\def\csname val@p90_republic\endcsname{0.74}
+\expandafter\def\csname val@c_republic_typical\endcsname{0.89 (0.87--0.91)}
+\expandafter\def\csname val@r_republic_typical\endcsname{0.89}
+\expandafter\def\csname val@c_republic_envelope\endcsname{0.77 (0.76--0.79)}
+\expandafter\def\csname val@r_republic_envelope\endcsname{0.77}
+\expandafter\def\csname val@c_republic_typical_faults\endcsname{0.78 (0.76--0.81)}
+\expandafter\def\csname val@r_republic_typical_faults\endcsname{0.78}
+\expandafter\def\csname val@c_republic_envelope_faults\endcsname{0.73 (0.71--0.76)}
+\expandafter\def\csname val@r_republic_envelope_faults\endcsname{0.73}
+\expandafter\def\csname val@seedrange_republic\endcsname{0.75--0.82}
+\expandafter\def\csname val@c_context\endcsname{0.73 (0.71--0.76)}
+\expandafter\def\csname val@r_context\endcsname{0.73}
+\expandafter\def\csname val@red_context\endcsname{27}
+\expandafter\def\csname val@ci_context\endcsname{0.71--0.76}
+\expandafter\def\csname val@fold_context\endcsname{1.4}
+\expandafter\def\csname val@teach_context\endcsname{0.73}
+\expandafter\def\csname val@arith_context\endcsname{0.60}
+\expandafter\def\csname val@p90_context\endcsname{0.49}
+\expandafter\def\csname val@c_context_typical\endcsname{0.95 (0.94--0.97)}
+\expandafter\def\csname val@r_context_typical\endcsname{0.95}
+\expandafter\def\csname val@c_context_envelope\endcsname{0.81 (0.80--0.83)}
+\expandafter\def\csname val@r_context_envelope\endcsname{0.81}
+\expandafter\def\csname val@c_context_typical_faults\endcsname{0.62 (0.56--0.67)}
+\expandafter\def\csname val@r_context_typical_faults\endcsname{0.62}
+\expandafter\def\csname val@c_context_envelope_faults\endcsname{0.60 (0.56--0.64)}
+\expandafter\def\csname val@r_context_envelope_faults\endcsname{0.60}
+\expandafter\def\csname val@seedrange_context\endcsname{0.71--0.77}
+\expandafter\def\csname val@c_selector\endcsname{0.94 (0.91--0.96)}
+\expandafter\def\csname val@r_selector\endcsname{0.94}
+\expandafter\def\csname val@red_selector\endcsname{6}
+\expandafter\def\csname val@ci_selector\endcsname{0.91--0.96}
+\expandafter\def\csname val@fold_selector\endcsname{1.1}
+\expandafter\def\csname val@teach_selector\endcsname{0.92}
+\expandafter\def\csname val@arith_selector\endcsname{0.91}
+\expandafter\def\csname val@p90_selector\endcsname{0.87}
+\expandafter\def\csname val@c_selector_typical\endcsname{1.05 (1.03--1.07)}
+\expandafter\def\csname val@r_selector_typical\endcsname{1.05}
+\expandafter\def\csname val@c_selector_envelope\endcsname{0.87 (0.86--0.89)}
+\expandafter\def\csname val@r_selector_envelope\endcsname{0.87}
+\expandafter\def\csname val@c_selector_typical_faults\endcsname{0.99 (0.92--1.07)}
+\expandafter\def\csname val@r_selector_typical_faults\endcsname{0.99}
+\expandafter\def\csname val@c_selector_envelope_faults\endcsname{0.85 (0.81--0.88)}
+\expandafter\def\csname val@r_selector_envelope_faults\endcsname{0.85}
+\expandafter\def\csname val@seedrange_selector\endcsname{0.91--0.96}
+\expandafter\def\csname val@c_mixture\endcsname{0.72 (0.70--0.74)}
+\expandafter\def\csname val@r_mixture\endcsname{0.72}
+\expandafter\def\csname val@red_mixture\endcsname{28}
+\expandafter\def\csname val@ci_mixture\endcsname{0.70--0.74}
+\expandafter\def\csname val@fold_mixture\endcsname{1.4}
+\expandafter\def\csname val@teach_mixture\endcsname{0.72}
+\expandafter\def\csname val@arith_mixture\endcsname{0.68}
+\expandafter\def\csname val@p90_mixture\endcsname{0.66}
+\expandafter\def\csname val@c_mixture_typical\endcsname{0.95 (0.93--0.97)}
+\expandafter\def\csname val@r_mixture_typical\endcsname{0.95}
+\expandafter\def\csname val@c_mixture_envelope\endcsname{0.77 (0.76--0.79)}
+\expandafter\def\csname val@r_mixture_envelope\endcsname{0.77}
+\expandafter\def\csname val@c_mixture_typical_faults\endcsname{0.60 (0.57--0.64)}
+\expandafter\def\csname val@r_mixture_typical_faults\endcsname{0.60}
+\expandafter\def\csname val@c_mixture_envelope_faults\endcsname{0.62 (0.59--0.64)}
+\expandafter\def\csname val@r_mixture_envelope_faults\endcsname{0.62}
+\expandafter\def\csname val@seedrange_mixture\endcsname{0.71--0.73}
+\expandafter\def\csname val@c_republic_appeal\endcsname{1.20 (1.17--1.22)}
+\expandafter\def\csname val@r_republic_appeal\endcsname{1.20}
+\expandafter\def\csname val@red_republic_appeal\endcsname{-20}
+\expandafter\def\csname val@ci_republic_appeal\endcsname{1.17--1.22}
+\expandafter\def\csname val@fold_republic_appeal\endcsname{0.8}
+\expandafter\def\csname val@teach_republic_appeal\endcsname{1.21}
+\expandafter\def\csname val@arith_republic_appeal\endcsname{1.22}
+\expandafter\def\csname val@p90_republic_appeal\endcsname{1.34}
+\expandafter\def\csname val@c_republic_appeal_typical\endcsname{1.08 (1.07--1.08)}
+\expandafter\def\csname val@r_republic_appeal_typical\endcsname{1.08}
+\expandafter\def\csname val@c_republic_appeal_envelope\endcsname{1.04 (1.04--1.05)}
+\expandafter\def\csname val@r_republic_appeal_envelope\endcsname{1.04}
+\expandafter\def\csname val@c_republic_appeal_typical_faults\endcsname{1.41 (1.35--1.48)}
+\expandafter\def\csname val@r_republic_appeal_typical_faults\endcsname{1.41}
+\expandafter\def\csname val@c_republic_appeal_envelope_faults\endcsname{1.29 (1.25--1.34)}
+\expandafter\def\csname val@r_republic_appeal_envelope_faults\endcsname{1.29}
+\expandafter\def\csname val@seedrange_republic_appeal\endcsname{1.15--1.22}
+\expandafter\def\csname val@c_context_appeal\endcsname{1.18 (1.16--1.20)}
+\expandafter\def\csname val@r_context_appeal\endcsname{1.18}
+\expandafter\def\csname val@red_context_appeal\endcsname{-18}
+\expandafter\def\csname val@ci_context_appeal\endcsname{1.16--1.20}
+\expandafter\def\csname val@fold_context_appeal\endcsname{0.8}
+\expandafter\def\csname val@teach_context_appeal\endcsname{1.16}
+\expandafter\def\csname val@arith_context_appeal\endcsname{1.20}
+\expandafter\def\csname val@p90_context_appeal\endcsname{1.34}
+\expandafter\def\csname val@c_context_appeal_typical\endcsname{1.08 (1.07--1.08)}
+\expandafter\def\csname val@r_context_appeal_typical\endcsname{1.08}
+\expandafter\def\csname val@c_context_appeal_envelope\endcsname{1.05 (1.05--1.05)}
+\expandafter\def\csname val@r_context_appeal_envelope\endcsname{1.05}
+\expandafter\def\csname val@c_context_appeal_typical_faults\endcsname{1.35 (1.30--1.41)}
+\expandafter\def\csname val@r_context_appeal_typical_faults\endcsname{1.35}
+\expandafter\def\csname val@c_context_appeal_envelope_faults\endcsname{1.26 (1.22--1.30)}
+\expandafter\def\csname val@r_context_appeal_envelope_faults\endcsname{1.26}
+\expandafter\def\csname val@seedrange_context_appeal\endcsname{1.16--1.20}
+\expandafter\def\csname val@c_switch_matched\endcsname{0.94 (0.91--0.97)}
+\expandafter\def\csname val@r_switch_matched\endcsname{0.94}
+\expandafter\def\csname val@red_switch_matched\endcsname{6}
+\expandafter\def\csname val@ci_switch_matched\endcsname{0.91--0.97}
+\expandafter\def\csname val@fold_switch_matched\endcsname{1.1}
+\expandafter\def\csname val@teach_switch_matched\endcsname{0.92}
+\expandafter\def\csname val@arith_switch_matched\endcsname{0.92}
+\expandafter\def\csname val@p90_switch_matched\endcsname{1.03}
+\expandafter\def\csname val@c_switch_matched_typical\endcsname{0.76 (0.73--0.78)}
+\expandafter\def\csname val@r_switch_matched_typical\endcsname{0.76}
+\expandafter\def\csname val@c_switch_matched_envelope\endcsname{0.88 (0.87--0.89)}
+\expandafter\def\csname val@r_switch_matched_envelope\endcsname{0.88}
+\expandafter\def\csname val@c_switch_matched_typical_faults\endcsname{1.03 (0.93--1.13)}
+\expandafter\def\csname val@r_switch_matched_typical_faults\endcsname{1.03}
+\expandafter\def\csname val@c_switch_matched_envelope_faults\endcsname{1.13 (1.06--1.21)}
+\expandafter\def\csname val@r_switch_matched_envelope_faults\endcsname{1.13}
+\expandafter\def\csname val@seedrange_switch_matched\endcsname{0.92--0.96}
+\expandafter\def\csname val@c_random_review\endcsname{0.64 (0.63--0.66)}
+\expandafter\def\csname val@r_random_review\endcsname{0.64}
+\expandafter\def\csname val@red_random_review\endcsname{36}
+\expandafter\def\csname val@ci_random_review\endcsname{0.63--0.66}
+\expandafter\def\csname val@fold_random_review\endcsname{1.6}
+\expandafter\def\csname val@teach_random_review\endcsname{0.64}
+\expandafter\def\csname val@arith_random_review\endcsname{0.61}
+\expandafter\def\csname val@p90_random_review\endcsname{0.53}
+\expandafter\def\csname val@c_random_review_typical\endcsname{0.74 (0.73--0.75)}
+\expandafter\def\csname val@r_random_review_typical\endcsname{0.74}
+\expandafter\def\csname val@c_random_review_envelope\endcsname{0.71 (0.70--0.72)}
+\expandafter\def\csname val@r_random_review_envelope\endcsname{0.71}
+\expandafter\def\csname val@c_random_review_typical_faults\endcsname{0.55 (0.53--0.58)}
+\expandafter\def\csname val@r_random_review_typical_faults\endcsname{0.55}
+\expandafter\def\csname val@c_random_review_envelope_faults\endcsname{0.60 (0.58--0.62)}
+\expandafter\def\csname val@r_random_review_envelope_faults\endcsname{0.60}
+\expandafter\def\csname val@seedrange_random_review\endcsname{0.63--0.66}
+\expandafter\def\csname val@c_runnerup_review\endcsname{0.56 (0.54--0.58)}
+\expandafter\def\csname val@r_runnerup_review\endcsname{0.56}
+\expandafter\def\csname val@red_runnerup_review\endcsname{44}
+\expandafter\def\csname val@ci_runnerup_review\endcsname{0.54--0.58}
+\expandafter\def\csname val@fold_runnerup_review\endcsname{1.8}
+\expandafter\def\csname val@teach_runnerup_review\endcsname{0.55}
+\expandafter\def\csname val@arith_runnerup_review\endcsname{0.44}
+\expandafter\def\csname val@p90_runnerup_review\endcsname{0.34}
+\expandafter\def\csname val@c_runnerup_review_typical\endcsname{0.79 (0.78--0.80)}
+\expandafter\def\csname val@r_runnerup_review_typical\endcsname{0.79}
+\expandafter\def\csname val@c_runnerup_review_envelope\endcsname{0.71 (0.70--0.72)}
+\expandafter\def\csname val@r_runnerup_review_envelope\endcsname{0.71}
+\expandafter\def\csname val@c_runnerup_review_typical_faults\endcsname{0.41 (0.38--0.45)}
+\expandafter\def\csname val@r_runnerup_review_typical_faults\endcsname{0.41}
+\expandafter\def\csname val@c_runnerup_review_envelope_faults\endcsname{0.43 (0.40--0.46)}
+\expandafter\def\csname val@r_runnerup_review_envelope_faults\endcsname{0.43}
+\expandafter\def\csname val@seedrange_runnerup_review\endcsname{0.55--0.57}
+\expandafter\def\csname val@c_eta0\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_eta0\endcsname{1.00}
+\expandafter\def\csname val@red_eta0\endcsname{0}
+\expandafter\def\csname val@ci_eta0\endcsname{1.00--1.00}
+\expandafter\def\csname val@fold_eta0\endcsname{1.0}
+\expandafter\def\csname val@teach_eta0\endcsname{1.00}
+\expandafter\def\csname val@arith_eta0\endcsname{1.00}
+\expandafter\def\csname val@p90_eta0\endcsname{1.00}
+\expandafter\def\csname val@c_eta0_typical\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_eta0_typical\endcsname{1.00}
+\expandafter\def\csname val@c_eta0_envelope\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_eta0_envelope\endcsname{1.00}
+\expandafter\def\csname val@c_eta0_typical_faults\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_eta0_typical_faults\endcsname{1.00}
+\expandafter\def\csname val@c_eta0_envelope_faults\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_eta0_envelope_faults\endcsname{1.00}
+\expandafter\def\csname val@seedrange_eta0\endcsname{1.00--1.00}
+\expandafter\def\csname val@c_always\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_always\endcsname{1.00}
+\expandafter\def\csname val@red_always\endcsname{0}
+\expandafter\def\csname val@ci_always\endcsname{1.00--1.00}
+\expandafter\def\csname val@fold_always\endcsname{1.0}
+\expandafter\def\csname val@teach_always\endcsname{1.00}
+\expandafter\def\csname val@arith_always\endcsname{1.00}
+\expandafter\def\csname val@p90_always\endcsname{1.00}
+\expandafter\def\csname val@c_always_typical\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_always_typical\endcsname{1.00}
+\expandafter\def\csname val@c_always_envelope\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_always_envelope\endcsname{1.00}
+\expandafter\def\csname val@c_always_typical_faults\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_always_typical_faults\endcsname{1.00}
+\expandafter\def\csname val@c_always_envelope_faults\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@r_always_envelope_faults\endcsname{1.00}
+\expandafter\def\csname val@seedrange_always\endcsname{1.00--1.00}
+\expandafter\def\csname val@c_switch_full\endcsname{0.94 (0.91--0.97)}
+\expandafter\def\csname val@r_switch_full\endcsname{0.94}
+\expandafter\def\csname val@red_switch_full\endcsname{6}
+\expandafter\def\csname val@ci_switch_full\endcsname{0.91--0.97}
+\expandafter\def\csname val@fold_switch_full\endcsname{1.1}
+\expandafter\def\csname val@teach_switch_full\endcsname{0.92}
+\expandafter\def\csname val@arith_switch_full\endcsname{0.92}
+\expandafter\def\csname val@p90_switch_full\endcsname{1.03}
+\expandafter\def\csname val@c_switch_full_typical\endcsname{0.76 (0.73--0.78)}
+\expandafter\def\csname val@r_switch_full_typical\endcsname{0.76}
+\expandafter\def\csname val@c_switch_full_envelope\endcsname{0.88 (0.87--0.89)}
+\expandafter\def\csname val@r_switch_full_envelope\endcsname{0.88}
+\expandafter\def\csname val@c_switch_full_typical_faults\endcsname{1.03 (0.93--1.13)}
+\expandafter\def\csname val@r_switch_full_typical_faults\endcsname{1.03}
+\expandafter\def\csname val@c_switch_full_envelope_faults\endcsname{1.13 (1.06--1.21)}
+\expandafter\def\csname val@r_switch_full_envelope_faults\endcsname{1.13}
+\expandafter\def\csname val@seedrange_switch_full\endcsname{0.92--0.96}
+\expandafter\def\csname val@c_lookahead_all\endcsname{0.91 (0.87--0.95)}
+\expandafter\def\csname val@r_lookahead_all\endcsname{0.91}
+\expandafter\def\csname val@red_lookahead_all\endcsname{9}
+\expandafter\def\csname val@ci_lookahead_all\endcsname{0.87--0.95}
+\expandafter\def\csname val@fold_lookahead_all\endcsname{1.1}
+\expandafter\def\csname val@teach_lookahead_all\endcsname{0.88}
+\expandafter\def\csname val@arith_lookahead_all\endcsname{0.85}
+\expandafter\def\csname val@p90_lookahead_all\endcsname{0.99}
+\expandafter\def\csname val@c_lookahead_all_typical\endcsname{0.68 (0.66--0.71)}
+\expandafter\def\csname val@r_lookahead_all_typical\endcsname{0.68}
+\expandafter\def\csname val@c_lookahead_all_envelope\endcsname{0.85 (0.83--0.86)}
+\expandafter\def\csname val@r_lookahead_all_envelope\endcsname{0.85}
+\expandafter\def\csname val@c_lookahead_all_typical_faults\endcsname{1.01 (0.89--1.15)}
+\expandafter\def\csname val@r_lookahead_all_typical_faults\endcsname{1.01}
+\expandafter\def\csname val@c_lookahead_all_envelope_faults\endcsname{1.18 (1.09--1.29)}
+\expandafter\def\csname val@r_lookahead_all_envelope_faults\endcsname{1.18}
+\expandafter\def\csname val@seedrange_lookahead_all\endcsname{0.90--0.93}
+\expandafter\def\csname val@c_minimax\endcsname{0.08 (0.07--0.09)}
+\expandafter\def\csname val@r_minimax\endcsname{0.08}
+\expandafter\def\csname val@red_minimax\endcsname{92}
+\expandafter\def\csname val@ci_minimax\endcsname{0.07--0.09}
+\expandafter\def\csname val@fold_minimax\endcsname{12.6}
+\expandafter\def\csname val@teach_minimax\endcsname{0.08}
+\expandafter\def\csname val@arith_minimax\endcsname{0.06}
+\expandafter\def\csname val@p90_minimax\endcsname{0.08}
+\expandafter\def\csname val@c_minimax_typical\endcsname{0.04 (0.03--0.04)}
+\expandafter\def\csname val@r_minimax_typical\endcsname{0.04}
+\expandafter\def\csname val@c_minimax_envelope\endcsname{0.09 (0.08--0.10)}
+\expandafter\def\csname val@r_minimax_envelope\endcsname{0.09}
+\expandafter\def\csname val@c_minimax_typical_faults\endcsname{0.07 (0.06--0.09)}
+\expandafter\def\csname val@r_minimax_typical_faults\endcsname{0.07}
+\expandafter\def\csname val@c_minimax_envelope_faults\endcsname{0.17 (0.15--0.21)}
+\expandafter\def\csname val@r_minimax_envelope_faults\endcsname{0.17}
+\expandafter\def\csname val@seedrange_minimax\endcsname{0.08--0.08}
+\expandafter\def\csname val@c_solo0\endcsname{0.78 (0.75--0.80)}
+\expandafter\def\csname val@r_solo0\endcsname{0.78}
+\expandafter\def\csname val@red_solo0\endcsname{22}
+\expandafter\def\csname val@ci_solo0\endcsname{0.75--0.80}
+\expandafter\def\csname val@fold_solo0\endcsname{1.3}
+\expandafter\def\csname val@teach_solo0\endcsname{0.77}
+\expandafter\def\csname val@arith_solo0\endcsname{0.78}
+\expandafter\def\csname val@p90_solo0\endcsname{0.77}
+\expandafter\def\csname val@c_solo0_typical\endcsname{0.89 (0.88--0.91)}
+\expandafter\def\csname val@r_solo0_typical\endcsname{0.89}
+\expandafter\def\csname val@c_solo0_envelope\endcsname{0.79 (0.78--0.80)}
+\expandafter\def\csname val@r_solo0_envelope\endcsname{0.79}
+\expandafter\def\csname val@c_solo0_typical_faults\endcsname{0.71 (0.65--0.78)}
+\expandafter\def\csname val@r_solo0_typical_faults\endcsname{0.71}
+\expandafter\def\csname val@c_solo0_envelope_faults\endcsname{0.72 (0.68--0.77)}
+\expandafter\def\csname val@r_solo0_envelope_faults\endcsname{0.72}
+\expandafter\def\csname val@seedrange_solo0\endcsname{0.76--0.79}
+\expandafter\def\csname val@c_solo1\endcsname{0.22 (0.21--0.23)}
+\expandafter\def\csname val@r_solo1\endcsname{0.22}
+\expandafter\def\csname val@red_solo1\endcsname{78}
+\expandafter\def\csname val@ci_solo1\endcsname{0.21--0.23}
+\expandafter\def\csname val@fold_solo1\endcsname{4.5}
+\expandafter\def\csname val@teach_solo1\endcsname{0.22}
+\expandafter\def\csname val@arith_solo1\endcsname{0.19}
+\expandafter\def\csname val@p90_solo1\endcsname{0.17}
+\expandafter\def\csname val@c_solo1_typical\endcsname{0.32 (0.31--0.34)}
+\expandafter\def\csname val@r_solo1_typical\endcsname{0.32}
+\expandafter\def\csname val@c_solo1_envelope\endcsname{0.23 (0.22--0.24)}
+\expandafter\def\csname val@r_solo1_envelope\endcsname{0.23}
+\expandafter\def\csname val@c_solo1_typical_faults\endcsname{0.18 (0.16--0.21)}
+\expandafter\def\csname val@r_solo1_typical_faults\endcsname{0.18}
+\expandafter\def\csname val@c_solo1_envelope_faults\endcsname{0.18 (0.17--0.19)}
+\expandafter\def\csname val@r_solo1_envelope_faults\endcsname{0.18}
+\expandafter\def\csname val@seedrange_solo1\endcsname{0.21--0.23}
+\expandafter\def\csname val@c_solo2\endcsname{0.35 (0.31--0.38)}
+\expandafter\def\csname val@r_solo2\endcsname{0.35}
+\expandafter\def\csname val@red_solo2\endcsname{65}
+\expandafter\def\csname val@ci_solo2\endcsname{0.31--0.38}
+\expandafter\def\csname val@fold_solo2\endcsname{2.9}
+\expandafter\def\csname val@teach_solo2\endcsname{0.17}
+\expandafter\def\csname val@arith_solo2\endcsname{0.14}
+\expandafter\def\csname val@p90_solo2\endcsname{0.09}
+\expandafter\def\csname val@c_solo2_typical\endcsname{0.79 (0.78--0.80)}
+\expandafter\def\csname val@r_solo2_typical\endcsname{0.79}
+\expandafter\def\csname val@c_solo2_envelope\endcsname{0.71 (0.70--0.73)}
+\expandafter\def\csname val@r_solo2_envelope\endcsname{0.71}
+\expandafter\def\csname val@c_solo2_typical_faults\endcsname{0.15 (0.13--0.19)}
+\expandafter\def\csname val@r_solo2_typical_faults\endcsname{0.15}
+\expandafter\def\csname val@c_solo2_envelope_faults\endcsname{0.17 (0.14--0.20)}
+\expandafter\def\csname val@r_solo2_envelope_faults\endcsname{0.17}
+\expandafter\def\csname val@seedrange_solo2\endcsname{0.34--0.36}
+\expandafter\def\csname val@c_solo3\endcsname{0.24 (0.23--0.25)}
+\expandafter\def\csname val@r_solo3\endcsname{0.24}
+\expandafter\def\csname val@red_solo3\endcsname{76}
+\expandafter\def\csname val@ci_solo3\endcsname{0.23--0.25}
+\expandafter\def\csname val@fold_solo3\endcsname{4.2}
+\expandafter\def\csname val@teach_solo3\endcsname{0.23}
+\expandafter\def\csname val@arith_solo3\endcsname{0.21}
+\expandafter\def\csname val@p90_solo3\endcsname{0.20}
+\expandafter\def\csname val@c_solo3_typical\endcsname{0.31 (0.30--0.32)}
+\expandafter\def\csname val@r_solo3_typical\endcsname{0.31}
+\expandafter\def\csname val@c_solo3_envelope\endcsname{0.23 (0.23--0.24)}
+\expandafter\def\csname val@r_solo3_envelope\endcsname{0.23}
+\expandafter\def\csname val@c_solo3_typical_faults\endcsname{0.21 (0.19--0.24)}
+\expandafter\def\csname val@r_solo3_typical_faults\endcsname{0.21}
+\expandafter\def\csname val@c_solo3_envelope_faults\endcsname{0.20 (0.19--0.22)}
+\expandafter\def\csname val@r_solo3_envelope_faults\endcsname{0.20}
+\expandafter\def\csname val@seedrange_solo3\endcsname{0.23--0.24}
+\expandafter\def\csname val@c_solo4\endcsname{0.46 (0.42--0.51)}
+\expandafter\def\csname val@r_solo4\endcsname{0.46}
+\expandafter\def\csname val@red_solo4\endcsname{54}
+\expandafter\def\csname val@ci_solo4\endcsname{0.42--0.51}
+\expandafter\def\csname val@fold_solo4\endcsname{2.2}
+\expandafter\def\csname val@teach_solo4\endcsname{0.45}
+\expandafter\def\csname val@arith_solo4\endcsname{0.18}
+\expandafter\def\csname val@p90_solo4\endcsname{0.13}
+\expandafter\def\csname val@c_solo4_typical\endcsname{1.09 (1.07--1.11)}
+\expandafter\def\csname val@r_solo4_typical\endcsname{1.09}
+\expandafter\def\csname val@c_solo4_envelope\endcsname{1.03 (1.02--1.05)}
+\expandafter\def\csname val@r_solo4_envelope\endcsname{1.03}
+\expandafter\def\csname val@c_solo4_typical_faults\endcsname{0.19 (0.15--0.23)}
+\expandafter\def\csname val@r_solo4_typical_faults\endcsname{0.19}
+\expandafter\def\csname val@c_solo4_envelope_faults\endcsname{0.22 (0.19--0.27)}
+\expandafter\def\csname val@r_solo4_envelope_faults\endcsname{0.22}
+\expandafter\def\csname val@seedrange_solo4\endcsname{0.46--0.48}
+\expandafter\def\csname val@f_vote\endcsname{0.49 (0.47--0.51)}
+\expandafter\def\csname val@fred_vote\endcsname{51}
+\expandafter\def\csname val@fr_vote\endcsname{0.49}
+\expandafter\def\csname val@fteach_vote\endcsname{0.49}
+\expandafter\def\csname val@f_vote_typical\endcsname{0.72 (0.71--0.74)}
+\expandafter\def\csname val@fr_vote_typical\endcsname{0.72}
+\expandafter\def\csname val@f_vote_envelope\endcsname{0.61 (0.60--0.62)}
+\expandafter\def\csname val@fr_vote_envelope\endcsname{0.61}
+\expandafter\def\csname val@f_vote_typical_faults\endcsname{0.36 (0.33--0.40)}
+\expandafter\def\csname val@fr_vote_typical_faults\endcsname{0.36}
+\expandafter\def\csname val@f_vote_envelope_faults\endcsname{0.36 (0.34--0.39)}
+\expandafter\def\csname val@fr_vote_envelope_faults\endcsname{0.36}
+\expandafter\def\csname val@f_republic\endcsname{0.66 (0.65--0.68)}
+\expandafter\def\csname val@fred_republic\endcsname{34}
+\expandafter\def\csname val@fr_republic\endcsname{0.66}
+\expandafter\def\csname val@fteach_republic\endcsname{0.63}
+\expandafter\def\csname val@f_republic_typical\endcsname{0.83 (0.81--0.84)}
+\expandafter\def\csname val@fr_republic_typical\endcsname{0.83}
+\expandafter\def\csname val@f_republic_envelope\endcsname{0.74 (0.73--0.75)}
+\expandafter\def\csname val@fr_republic_envelope\endcsname{0.74}
+\expandafter\def\csname val@f_republic_typical_faults\endcsname{0.56 (0.53--0.59)}
+\expandafter\def\csname val@fr_republic_typical_faults\endcsname{0.56}
+\expandafter\def\csname val@f_republic_envelope_faults\endcsname{0.57 (0.55--0.59)}
+\expandafter\def\csname val@fr_republic_envelope_faults\endcsname{0.57}
+\expandafter\def\csname val@f_context\endcsname{0.62 (0.60--0.65)}
+\expandafter\def\csname val@fred_context\endcsname{38}
+\expandafter\def\csname val@fr_context\endcsname{0.62}
+\expandafter\def\csname val@fteach_context\endcsname{0.63}
+\expandafter\def\csname val@f_context_typical\endcsname{0.88 (0.87--0.90)}
+\expandafter\def\csname val@fr_context_typical\endcsname{0.88}
+\expandafter\def\csname val@f_context_envelope\endcsname{0.77 (0.76--0.79)}
+\expandafter\def\csname val@fr_context_envelope\endcsname{0.77}
+\expandafter\def\csname val@f_context_typical_faults\endcsname{0.46 (0.41--0.51)}
+\expandafter\def\csname val@fr_context_typical_faults\endcsname{0.46}
+\expandafter\def\csname val@f_context_envelope_faults\endcsname{0.48 (0.44--0.51)}
+\expandafter\def\csname val@fr_context_envelope_faults\endcsname{0.48}
+\expandafter\def\csname val@best_vs_appeal\endcsname{0.84 (0.82--0.85)}
+\expandafter\def\csname val@bestred_appeal\endcsname{16}
+\expandafter\def\csname val@best_vs_context_appeal\endcsname{0.99 (0.98--0.99)}
+\expandafter\def\csname val@bestred_context_appeal\endcsname{1}
+\expandafter\def\csname val@best_vs_switch_matched\endcsname{0.78 (0.77--0.80)}
+\expandafter\def\csname val@bestred_switch_matched\endcsname{22}
+\expandafter\def\csname val@best_vs_lookahead_all\endcsname{0.76 (0.74--0.79)}
+\expandafter\def\csname val@bestred_lookahead_all\endcsname{24}
+\expandafter\def\csname val@best_vs_selector\endcsname{0.78 (0.76--0.80)}
+\expandafter\def\csname val@bestred_selector\endcsname{22}
+\expandafter\def\csname val@best_vs_dictator\endcsname{0.65 (0.63--0.67)}
+\expandafter\def\csname val@bestred_dictator\endcsname{35}
+\expandafter\def\csname val@best_vs_republic\endcsname{0.66 (0.65--0.68)}
+\expandafter\def\csname val@bestred_republic\endcsname{34}
+\expandafter\def\csname val@gm_student_solo0\endcsname{1.11\times10^{-6}}
+\expandafter\def\csname val@rms_student_solo0\endcsname{1.06}
+\expandafter\def\csname val@ne_student_solo0\endcsname{0.00}
+\expandafter\def\csname val@tv_student_solo0\endcsname{0.027}
+\expandafter\def\csname val@upheld_student_solo0\endcsname{0}
+\expandafter\def\csname val@heard_student_solo0\endcsname{0}
+\expandafter\def\csname val@gm_student_solo1\endcsname{3.89\times10^{-6}}
+\expandafter\def\csname val@rms_student_solo1\endcsname{2.09}
+\expandafter\def\csname val@ne_student_solo1\endcsname{0.00}
+\expandafter\def\csname val@tv_student_solo1\endcsname{0.020}
+\expandafter\def\csname val@upheld_student_solo1\endcsname{0}
+\expandafter\def\csname val@heard_student_solo1\endcsname{0}
+\expandafter\def\csname val@gm_student_solo2\endcsname{2.49\times10^{-6}}
+\expandafter\def\csname val@rms_student_solo2\endcsname{2.12}
+\expandafter\def\csname val@ne_student_solo2\endcsname{0.00}
+\expandafter\def\csname val@tv_student_solo2\endcsname{0.025}
+\expandafter\def\csname val@upheld_student_solo2\endcsname{0}
+\expandafter\def\csname val@heard_student_solo2\endcsname{0}
+\expandafter\def\csname val@gm_student_solo3\endcsname{3.65\times10^{-6}}
+\expandafter\def\csname val@rms_student_solo3\endcsname{1.96}
+\expandafter\def\csname val@ne_student_solo3\endcsname{0.00}
+\expandafter\def\csname val@tv_student_solo3\endcsname{0.011}
+\expandafter\def\csname val@upheld_student_solo3\endcsname{0}
+\expandafter\def\csname val@heard_student_solo3\endcsname{0}
+\expandafter\def\csname val@gm_student_solo4\endcsname{1.86\times10^{-6}}
+\expandafter\def\csname val@rms_student_solo4\endcsname{1.81}
+\expandafter\def\csname val@ne_student_solo4\endcsname{0.00}
+\expandafter\def\csname val@tv_student_solo4\endcsname{0.025}
+\expandafter\def\csname val@upheld_student_solo4\endcsname{0}
+\expandafter\def\csname val@heard_student_solo4\endcsname{0}
+\expandafter\def\csname val@gm_student_vote\endcsname{1.76\times10^{-6}}
+\expandafter\def\csname val@rms_student_vote\endcsname{1.46}
+\expandafter\def\csname val@ne_student_vote\endcsname{0.00}
+\expandafter\def\csname val@tv_student_vote\endcsname{0.020}
+\expandafter\def\csname val@upheld_student_vote\endcsname{0}
+\expandafter\def\csname val@heard_student_vote\endcsname{0}
+\expandafter\def\csname val@gm_student_median\endcsname{1.70\times10^{-6}}
+\expandafter\def\csname val@rms_student_median\endcsname{1.42}
+\expandafter\def\csname val@ne_student_median\endcsname{0.00}
+\expandafter\def\csname val@tv_student_median\endcsname{0.020}
+\expandafter\def\csname val@upheld_student_median\endcsname{0}
+\expandafter\def\csname val@heard_student_median\endcsname{0}
+\expandafter\def\csname val@gm_student_mean\endcsname{1.87\times10^{-6}}
+\expandafter\def\csname val@rms_student_mean\endcsname{1.41}
+\expandafter\def\csname val@ne_student_mean\endcsname{0.00}
+\expandafter\def\csname val@tv_student_mean\endcsname{0.015}
+\expandafter\def\csname val@upheld_student_mean\endcsname{0}
+\expandafter\def\csname val@heard_student_mean\endcsname{0}
+\expandafter\def\csname val@gm_student_trimmed\endcsname{1.80\times10^{-6}}
+\expandafter\def\csname val@rms_student_trimmed\endcsname{1.42}
+\expandafter\def\csname val@ne_student_trimmed\endcsname{0.00}
+\expandafter\def\csname val@tv_student_trimmed\endcsname{0.018}
+\expandafter\def\csname val@upheld_student_trimmed\endcsname{0}
+\expandafter\def\csname val@heard_student_trimmed\endcsname{0}
+\expandafter\def\csname val@gm_student_plurality\endcsname{4.41\times10^{-6}}
+\expandafter\def\csname val@rms_student_plurality\endcsname{2.29}
+\expandafter\def\csname val@ne_student_plurality\endcsname{0.00}
+\expandafter\def\csname val@tv_student_plurality\endcsname{0.015}
+\expandafter\def\csname val@upheld_student_plurality\endcsname{0}
+\expandafter\def\csname val@heard_student_plurality\endcsname{0}
+\expandafter\def\csname val@gm_student_republic\endcsname{1.09\times10^{-6}}
+\expandafter\def\csname val@rms_student_republic\endcsname{1.05}
+\expandafter\def\csname val@ne_student_republic\endcsname{0.00}
+\expandafter\def\csname val@tv_student_republic\endcsname{0.021}
+\expandafter\def\csname val@upheld_student_republic\endcsname{0}
+\expandafter\def\csname val@heard_student_republic\endcsname{0}
+\expandafter\def\csname val@gm_student_context\endcsname{1.18\times10^{-6}}
+\expandafter\def\csname val@rms_student_context\endcsname{1.16}
+\expandafter\def\csname val@ne_student_context\endcsname{0.00}
+\expandafter\def\csname val@tv_student_context\endcsname{0.021}
+\expandafter\def\csname val@upheld_student_context\endcsname{0}
+\expandafter\def\csname val@heard_student_context\endcsname{0}
+\expandafter\def\csname val@gm_student_selector\endcsname{9.22\times10^{-7}}
+\expandafter\def\csname val@rms_student_selector\endcsname{0.97}
+\expandafter\def\csname val@ne_student_selector\endcsname{0.00}
+\expandafter\def\csname val@tv_student_selector\endcsname{0.025}
+\expandafter\def\csname val@upheld_student_selector\endcsname{0}
+\expandafter\def\csname val@heard_student_selector\endcsname{0}
+\expandafter\def\csname val@gm_student_mixture\endcsname{1.20\times10^{-6}}
+\expandafter\def\csname val@rms_student_mixture\endcsname{1.12}
+\expandafter\def\csname val@ne_student_mixture\endcsname{0.00}
+\expandafter\def\csname val@tv_student_mixture\endcsname{0.016}
+\expandafter\def\csname val@upheld_student_mixture\endcsname{0}
+\expandafter\def\csname val@heard_student_mixture\endcsname{0}
+\expandafter\def\csname val@gm_student_appeal\endcsname{8.63\times10^{-7}}
+\expandafter\def\csname val@rms_student_appeal\endcsname{0.93}
+\expandafter\def\csname val@ne_student_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_student_appeal\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_appeal\endcsname{50}
+\expandafter\def\csname val@heard_student_appeal\endcsname{100}
+\expandafter\def\csname val@gm_student_republic_appeal\endcsname{7.22\times10^{-7}}
+\expandafter\def\csname val@rms_student_republic_appeal\endcsname{0.83}
+\expandafter\def\csname val@ne_student_republic_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_student_republic_appeal\endcsname{0.022}
+\expandafter\def\csname val@upheld_student_republic_appeal\endcsname{63}
+\expandafter\def\csname val@heard_student_republic_appeal\endcsname{100}
+\expandafter\def\csname val@gm_student_context_appeal\endcsname{7.32\times10^{-7}}
+\expandafter\def\csname val@rms_student_context_appeal\endcsname{0.84}
+\expandafter\def\csname val@ne_student_context_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_student_context_appeal\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_context_appeal\endcsname{49}
+\expandafter\def\csname val@heard_student_context_appeal\endcsname{100}
+\expandafter\def\csname val@gm_student_switch_matched\endcsname{9.21\times10^{-7}}
+\expandafter\def\csname val@rms_student_switch_matched\endcsname{0.94}
+\expandafter\def\csname val@ne_student_switch_matched\endcsname{2.00}
+\expandafter\def\csname val@tv_student_switch_matched\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_switch_matched\endcsname{32}
+\expandafter\def\csname val@heard_student_switch_matched\endcsname{100}
+\expandafter\def\csname val@gm_student_switch_full\endcsname{9.21\times10^{-7}}
+\expandafter\def\csname val@rms_student_switch_full\endcsname{0.94}
+\expandafter\def\csname val@ne_student_switch_full\endcsname{2.00}
+\expandafter\def\csname val@tv_student_switch_full\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_switch_full\endcsname{32}
+\expandafter\def\csname val@heard_student_switch_full\endcsname{100}
+\expandafter\def\csname val@gm_student_random_review\endcsname{1.34\times10^{-6}}
+\expandafter\def\csname val@rms_student_random_review\endcsname{1.18}
+\expandafter\def\csname val@ne_student_random_review\endcsname{2.00}
+\expandafter\def\csname val@tv_student_random_review\endcsname{0.026}
+\expandafter\def\csname val@upheld_student_random_review\endcsname{46}
+\expandafter\def\csname val@heard_student_random_review\endcsname{100}
+\expandafter\def\csname val@gm_student_runnerup_review\endcsname{1.54\times10^{-6}}
+\expandafter\def\csname val@rms_student_runnerup_review\endcsname{1.36}
+\expandafter\def\csname val@ne_student_runnerup_review\endcsname{2.00}
+\expandafter\def\csname val@tv_student_runnerup_review\endcsname{0.021}
+\expandafter\def\csname val@upheld_student_runnerup_review\endcsname{51}
+\expandafter\def\csname val@heard_student_runnerup_review\endcsname{100}
+\expandafter\def\csname val@gm_student_eta0\endcsname{8.63\times10^{-7}}
+\expandafter\def\csname val@rms_student_eta0\endcsname{0.93}
+\expandafter\def\csname val@ne_student_eta0\endcsname{2.00}
+\expandafter\def\csname val@tv_student_eta0\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_eta0\endcsname{50}
+\expandafter\def\csname val@heard_student_eta0\endcsname{100}
+\expandafter\def\csname val@gm_student_always\endcsname{8.63\times10^{-7}}
+\expandafter\def\csname val@rms_student_always\endcsname{0.93}
+\expandafter\def\csname val@ne_student_always\endcsname{2.00}
+\expandafter\def\csname val@tv_student_always\endcsname{0.024}
+\expandafter\def\csname val@upheld_student_always\endcsname{50}
+\expandafter\def\csname val@heard_student_always\endcsname{100}
+\expandafter\def\csname val@gm_student_lookahead_all\endcsname{9.47\times10^{-7}}
+\expandafter\def\csname val@rms_student_lookahead_all\endcsname{0.95}
+\expandafter\def\csname val@ne_student_lookahead_all\endcsname{5.00}
+\expandafter\def\csname val@tv_student_lookahead_all\endcsname{0.026}
+\expandafter\def\csname val@upheld_student_lookahead_all\endcsname{0}
+\expandafter\def\csname val@heard_student_lookahead_all\endcsname{0}
+\expandafter\def\csname val@gm_student_minimax\endcsname{1.08\times10^{-5}}
+\expandafter\def\csname val@rms_student_minimax\endcsname{3.33}
+\expandafter\def\csname val@ne_student_minimax\endcsname{41.00}
+\expandafter\def\csname val@tv_student_minimax\endcsname{0.134}
+\expandafter\def\csname val@upheld_student_minimax\endcsname{0}
+\expandafter\def\csname val@heard_student_minimax\endcsname{0}
+\expandafter\def\csname val@gm_student_dictator\endcsname{1.11\times10^{-6}}
+\expandafter\def\csname val@rms_student_dictator\endcsname{1.06}
+\expandafter\def\csname val@ne_student_dictator\endcsname{0.00}
+\expandafter\def\csname val@tv_student_dictator\endcsname{0.027}
+\expandafter\def\csname val@upheld_student_dictator\endcsname{0}
+\expandafter\def\csname val@heard_student_dictator\endcsname{0}
+\expandafter\def\csname val@gm_teacher_solo0\endcsname{1.09\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_solo0\endcsname{1.05}
+\expandafter\def\csname val@ne_teacher_solo0\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_solo0\endcsname{0.030}
+\expandafter\def\csname val@upheld_teacher_solo0\endcsname{0}
+\expandafter\def\csname val@heard_teacher_solo0\endcsname{0}
+\expandafter\def\csname val@gm_teacher_solo1\endcsname{3.83\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_solo1\endcsname{2.08}
+\expandafter\def\csname val@ne_teacher_solo1\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_solo1\endcsname{0.020}
+\expandafter\def\csname val@upheld_teacher_solo1\endcsname{0}
+\expandafter\def\csname val@heard_teacher_solo1\endcsname{0}
+\expandafter\def\csname val@gm_teacher_solo2\endcsname{4.81\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_solo2\endcsname{72.57}
+\expandafter\def\csname val@ne_teacher_solo2\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_solo2\endcsname{0.030}
+\expandafter\def\csname val@upheld_teacher_solo2\endcsname{0}
+\expandafter\def\csname val@heard_teacher_solo2\endcsname{0}
+\expandafter\def\csname val@gm_teacher_solo3\endcsname{3.63\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_solo3\endcsname{1.97}
+\expandafter\def\csname val@ne_teacher_solo3\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_solo3\endcsname{0.012}
+\expandafter\def\csname val@upheld_teacher_solo3\endcsname{0}
+\expandafter\def\csname val@heard_teacher_solo3\endcsname{0}
+\expandafter\def\csname val@gm_teacher_solo4\endcsname{1.85\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_solo4\endcsname{1.83}
+\expandafter\def\csname val@ne_teacher_solo4\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_solo4\endcsname{0.025}
+\expandafter\def\csname val@upheld_teacher_solo4\endcsname{0}
+\expandafter\def\csname val@heard_teacher_solo4\endcsname{0}
+\expandafter\def\csname val@gm_teacher_vote\endcsname{1.72\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_vote\endcsname{1.45}
+\expandafter\def\csname val@ne_teacher_vote\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_vote\endcsname{0.020}
+\expandafter\def\csname val@upheld_teacher_vote\endcsname{0}
+\expandafter\def\csname val@heard_teacher_vote\endcsname{0}
+\expandafter\def\csname val@gm_teacher_median\endcsname{1.66\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_median\endcsname{1.41}
+\expandafter\def\csname val@ne_teacher_median\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_median\endcsname{0.020}
+\expandafter\def\csname val@upheld_teacher_median\endcsname{0}
+\expandafter\def\csname val@heard_teacher_median\endcsname{0}
+\expandafter\def\csname val@gm_teacher_mean\endcsname{1.82\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_mean\endcsname{1.39}
+\expandafter\def\csname val@ne_teacher_mean\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_mean\endcsname{0.015}
+\expandafter\def\csname val@upheld_teacher_mean\endcsname{0}
+\expandafter\def\csname val@heard_teacher_mean\endcsname{0}
+\expandafter\def\csname val@gm_teacher_trimmed\endcsname{1.76\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_trimmed\endcsname{1.40}
+\expandafter\def\csname val@ne_teacher_trimmed\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_trimmed\endcsname{0.019}
+\expandafter\def\csname val@upheld_teacher_trimmed\endcsname{0}
+\expandafter\def\csname val@heard_teacher_trimmed\endcsname{0}
+\expandafter\def\csname val@gm_teacher_plurality\endcsname{4.25\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_plurality\endcsname{2.23}
+\expandafter\def\csname val@ne_teacher_plurality\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_plurality\endcsname{0.016}
+\expandafter\def\csname val@upheld_teacher_plurality\endcsname{0}
+\expandafter\def\csname val@heard_teacher_plurality\endcsname{0}
+\expandafter\def\csname val@gm_teacher_republic\endcsname{1.09\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_republic\endcsname{1.06}
+\expandafter\def\csname val@ne_teacher_republic\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_republic\endcsname{0.018}
+\expandafter\def\csname val@upheld_teacher_republic\endcsname{0}
+\expandafter\def\csname val@heard_teacher_republic\endcsname{0}
+\expandafter\def\csname val@gm_teacher_context\endcsname{1.16\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_context\endcsname{1.14}
+\expandafter\def\csname val@ne_teacher_context\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_context\endcsname{0.022}
+\expandafter\def\csname val@upheld_teacher_context\endcsname{0}
+\expandafter\def\csname val@heard_teacher_context\endcsname{0}
+\expandafter\def\csname val@gm_teacher_selector\endcsname{9.12\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_selector\endcsname{0.96}
+\expandafter\def\csname val@ne_teacher_selector\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_selector\endcsname{0.025}
+\expandafter\def\csname val@upheld_teacher_selector\endcsname{0}
+\expandafter\def\csname val@heard_teacher_selector\endcsname{0}
+\expandafter\def\csname val@gm_teacher_mixture\endcsname{1.17\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_mixture\endcsname{1.10}
+\expandafter\def\csname val@ne_teacher_mixture\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_mixture\endcsname{0.016}
+\expandafter\def\csname val@upheld_teacher_mixture\endcsname{0}
+\expandafter\def\csname val@heard_teacher_mixture\endcsname{0}
+\expandafter\def\csname val@gm_teacher_appeal\endcsname{8.39\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_appeal\endcsname{0.91}
+\expandafter\def\csname val@ne_teacher_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_appeal\endcsname{0.024}
+\expandafter\def\csname val@upheld_teacher_appeal\endcsname{47}
+\expandafter\def\csname val@heard_teacher_appeal\endcsname{100}
+\expandafter\def\csname val@gm_teacher_republic_appeal\endcsname{6.93\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_republic_appeal\endcsname{0.81}
+\expandafter\def\csname val@ne_teacher_republic_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_republic_appeal\endcsname{0.020}
+\expandafter\def\csname val@upheld_teacher_republic_appeal\endcsname{60}
+\expandafter\def\csname val@heard_teacher_republic_appeal\endcsname{100}
+\expandafter\def\csname val@gm_teacher_context_appeal\endcsname{7.23\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_context_appeal\endcsname{0.83}
+\expandafter\def\csname val@ne_teacher_context_appeal\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_context_appeal\endcsname{0.025}
+\expandafter\def\csname val@upheld_teacher_context_appeal\endcsname{47}
+\expandafter\def\csname val@heard_teacher_context_appeal\endcsname{100}
+\expandafter\def\csname val@gm_teacher_switch_matched\endcsname{9.14\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_switch_matched\endcsname{0.93}
+\expandafter\def\csname val@ne_teacher_switch_matched\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_switch_matched\endcsname{0.025}
+\expandafter\def\csname val@upheld_teacher_switch_matched\endcsname{44}
+\expandafter\def\csname val@heard_teacher_switch_matched\endcsname{100}
+\expandafter\def\csname val@gm_teacher_switch_full\endcsname{9.14\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_switch_full\endcsname{0.93}
+\expandafter\def\csname val@ne_teacher_switch_full\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_switch_full\endcsname{0.025}
+\expandafter\def\csname val@upheld_teacher_switch_full\endcsname{44}
+\expandafter\def\csname val@heard_teacher_switch_full\endcsname{100}
+\expandafter\def\csname val@gm_teacher_random_review\endcsname{1.31\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_random_review\endcsname{1.17}
+\expandafter\def\csname val@ne_teacher_random_review\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_random_review\endcsname{0.026}
+\expandafter\def\csname val@upheld_teacher_random_review\endcsname{46}
+\expandafter\def\csname val@heard_teacher_random_review\endcsname{100}
+\expandafter\def\csname val@gm_teacher_runnerup_review\endcsname{1.52\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_runnerup_review\endcsname{1.35}
+\expandafter\def\csname val@ne_teacher_runnerup_review\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_runnerup_review\endcsname{0.022}
+\expandafter\def\csname val@upheld_teacher_runnerup_review\endcsname{53}
+\expandafter\def\csname val@heard_teacher_runnerup_review\endcsname{100}
+\expandafter\def\csname val@gm_teacher_eta0\endcsname{8.39\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_eta0\endcsname{0.91}
+\expandafter\def\csname val@ne_teacher_eta0\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_eta0\endcsname{0.024}
+\expandafter\def\csname val@upheld_teacher_eta0\endcsname{47}
+\expandafter\def\csname val@heard_teacher_eta0\endcsname{100}
+\expandafter\def\csname val@gm_teacher_always\endcsname{8.39\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_always\endcsname{0.91}
+\expandafter\def\csname val@ne_teacher_always\endcsname{2.00}
+\expandafter\def\csname val@tv_teacher_always\endcsname{0.024}
+\expandafter\def\csname val@upheld_teacher_always\endcsname{47}
+\expandafter\def\csname val@heard_teacher_always\endcsname{100}
+\expandafter\def\csname val@gm_teacher_lookahead_all\endcsname{9.49\times10^{-7}}
+\expandafter\def\csname val@rms_teacher_lookahead_all\endcsname{0.95}
+\expandafter\def\csname val@ne_teacher_lookahead_all\endcsname{5.00}
+\expandafter\def\csname val@tv_teacher_lookahead_all\endcsname{0.026}
+\expandafter\def\csname val@upheld_teacher_lookahead_all\endcsname{0}
+\expandafter\def\csname val@heard_teacher_lookahead_all\endcsname{0}
+\expandafter\def\csname val@gm_teacher_minimax\endcsname{1.08\times10^{-5}}
+\expandafter\def\csname val@rms_teacher_minimax\endcsname{3.33}
+\expandafter\def\csname val@ne_teacher_minimax\endcsname{41.00}
+\expandafter\def\csname val@tv_teacher_minimax\endcsname{0.134}
+\expandafter\def\csname val@upheld_teacher_minimax\endcsname{0}
+\expandafter\def\csname val@heard_teacher_minimax\endcsname{0}
+\expandafter\def\csname val@gm_teacher_dictator\endcsname{1.09\times10^{-6}}
+\expandafter\def\csname val@rms_teacher_dictator\endcsname{1.05}
+\expandafter\def\csname val@ne_teacher_dictator\endcsname{0.00}
+\expandafter\def\csname val@tv_teacher_dictator\endcsname{0.030}
+\expandafter\def\csname val@upheld_teacher_dictator\endcsname{0}
+\expandafter\def\csname val@heard_teacher_dictator\endcsname{0}
+\expandafter\def\csname val@H1\endcsname{does not hold}
+\expandafter\def\csname val@best_rival\endcsname{fixed-weight vote + appeal}
+\expandafter\def\csname val@n_rivals_beaten\endcsname{9}
+\expandafter\def\csname val@n_rivals_worse\endcsname{2}
+\expandafter\def\csname val@h2_switch_matched\endcsname{superior}
+\expandafter\def\csname val@h2p_switch_matched\endcsname{0.000}
+\expandafter\def\csname val@h2_random_review\endcsname{superior}
+\expandafter\def\csname val@h2p_random_review\endcsname{0.000}
+\expandafter\def\csname val@h2_runnerup_review\endcsname{superior}
+\expandafter\def\csname val@h2p_runnerup_review\endcsname{0.000}
+\expandafter\def\csname val@h2_eta0\endcsname{equivalent}
+\expandafter\def\csname val@h2p_eta0\endcsname{0.326}
+\expandafter\def\csname val@viol_total\endcsname{0}
+\expandafter\def\csname val@unsound_total\endcsname{0}
+\expandafter\def\csname val@incons_total\endcsname{0}
+\expandafter\def\csname val@n_rule_runs_m\endcsname{120}
+\expandafter\def\csname val@dictator_seats\endcsname{\Hinf, \Hinf, \Hinf}
+\expandafter\def\csname val@pred_corr\endcsname{0.71--0.73}
+\expandafter\def\csname val@pred_sign\endcsname{63--64}
+\expandafter\def\csname val@gate_ce\endcsname{1.52--1.54}
+\expandafter\def\csname val@pilot_sd\endcsname{0.61}
+\expandafter\def\csname val@fid_med_typical\endcsname{0.00--0.05}
+\expandafter\def\csname val@fid_p99_typical\endcsname{0.1--0.6}
+\expandafter\def\csname val@fid_max_typical\endcsname{3}
+\expandafter\def\csname val@agree_typical\endcsname{94--96}
+\expandafter\def\csname val@disc_med_typical\endcsname{0.03}
+\expandafter\def\csname val@disc_p99_typical\endcsname{0.3}
+\expandafter\def\csname val@cert_n_typical\endcsname{4{,}668}
+\expandafter\def\csname val@cert_same_typical\endcsname{32{,}972}
+\expandafter\def\csname val@cert_bad_typical\endcsname{0}
+\expandafter\def\csname val@cert_share_typical\endcsname{14}
+\expandafter\def\csname val@corr_allmin_typical\endcsname{0.05}
+\expandafter\def\csname val@corr_allmax_typical\endcsname{0.59}
+\expandafter\def\csname val@cert_share_sampled_typical\endcsname{7.8}
+\expandafter\def\csname val@cert_sampled_typical\endcsname{60{,}000}
+\expandafter\def\csname val@corr_min_typical\endcsname{0.09}
+\expandafter\def\csname val@corr_max_typical\endcsname{0.53}
+\expandafter\def\csname val@corr_med_typical\endcsname{0.18}
+\expandafter\def\csname val@equiv_pass_typical\endcsname{15}
+\expandafter\def\csname val@equiv_tot_typical\endcsname{15}
+\expandafter\def\csname val@equiv_range_typical\endcsname{0.95--1.01}
+\expandafter\def\csname val@four_one_typical\endcsname{0.8}
+\expandafter\def\csname val@agree_low_typical\endcsname{92}
+\expandafter\def\csname val@agree_high_typical\endcsname{99}
+\expandafter\def\csname val@fid_med_envelope\endcsname{0.05--0.10}
+\expandafter\def\csname val@fid_p99_envelope\endcsname{0.5--1.8}
+\expandafter\def\csname val@fid_max_envelope\endcsname{17}
+\expandafter\def\csname val@agree_envelope\endcsname{85--88}
+\expandafter\def\csname val@disc_med_envelope\endcsname{0.05}
+\expandafter\def\csname val@disc_p99_envelope\endcsname{1.1}
+\expandafter\def\csname val@cert_n_envelope\endcsname{2{,}570}
+\expandafter\def\csname val@cert_same_envelope\endcsname{32{,}049}
+\expandafter\def\csname val@cert_bad_envelope\endcsname{0}
+\expandafter\def\csname val@cert_share_envelope\endcsname{8}
+\expandafter\def\csname val@corr_allmin_envelope\endcsname{0.12}
+\expandafter\def\csname val@corr_allmax_envelope\endcsname{0.89}
+\expandafter\def\csname val@cert_share_sampled_envelope\endcsname{4.3}
+\expandafter\def\csname val@cert_sampled_envelope\endcsname{60{,}000}
+\expandafter\def\csname val@corr_min_envelope\endcsname{0.35}
+\expandafter\def\csname val@corr_max_envelope\endcsname{0.88}
+\expandafter\def\csname val@corr_med_envelope\endcsname{0.73}
+\expandafter\def\csname val@equiv_pass_envelope\endcsname{15}
+\expandafter\def\csname val@equiv_tot_envelope\endcsname{15}
+\expandafter\def\csname val@equiv_range_envelope\endcsname{1.04--1.12}
+\expandafter\def\csname val@four_one_envelope\endcsname{1.1}
+\expandafter\def\csname val@agree_low_envelope\endcsname{83}
+\expandafter\def\csname val@agree_high_envelope\endcsname{96}
+\expandafter\def\csname val@nat_share_typical\endcsname{0.8}
+\expandafter\def\csname val@nat_right_typical\endcsname{9}
+\expandafter\def\csname val@nat_n_typical\endcsname{223}
+\expandafter\def\csname val@nat_share_envelope\endcsname{1.0}
+\expandafter\def\csname val@nat_right_envelope\endcsname{25}
+\expandafter\def\csname val@nat_n_envelope\endcsname{288}
+\expandafter\def\csname val@nat_share_typical_faults\endcsname{4.6}
+\expandafter\def\csname val@nat_right_typical_faults\endcsname{2}
+\expandafter\def\csname val@nat_n_typical_faults\endcsname{1361}
+\expandafter\def\csname val@t_cycle_vote_students\endcsname{706}
+\expandafter\def\csname val@t99_cycle_vote_students\endcsname{1940}
+\expandafter\def\csname val@t_cycle_appeal_students\endcsname{957}
+\expandafter\def\csname val@t99_cycle_appeal_students\endcsname{1635}
+\expandafter\def\csname val@t_cycle_always_students\endcsname{970}
+\expandafter\def\csname val@t99_cycle_always_students\endcsname{1674}
+\expandafter\def\csname val@t_cycle_lookahead_all_students\endcsname{697}
+\expandafter\def\csname val@t99_cycle_lookahead_all_students\endcsname{1215}
+\expandafter\def\csname val@t_cycle_minimax_students\endcsname{961}
+\expandafter\def\csname val@t99_cycle_minimax_students\endcsname{1602}
+\expandafter\def\csname val@t_cycle_vote_teachers\endcsname{1306}
+\expandafter\def\csname val@t99_cycle_vote_teachers\endcsname{2346}
+\expandafter\def\csname val@t_teacher_Hinf\endcsname{4}
+\expandafter\def\csname val@t99_teacher_Hinf\endcsname{10}
+\expandafter\def\csname val@t_teacher_SMC\endcsname{12}
+\expandafter\def\csname val@t99_teacher_SMC\endcsname{33}
+\expandafter\def\csname val@t_teacher_TubeMPC\endcsname{527}
+\expandafter\def\csname val@t99_teacher_TubeMPC\endcsname{990}
+\expandafter\def\csname val@t_teacher_Adaptive\endcsname{10}
+\expandafter\def\csname val@t99_teacher_Adaptive\endcsname{35}
+\expandafter\def\csname val@t_teacher_DOB\endcsname{11}
+\expandafter\def\csname val@t99_teacher_DOB\endcsname{31}
+\expandafter\def\csname val@t_student_bank\endcsname{38}
+\expandafter\def\csname val@t99_student_bank\endcsname{78}
+\expandafter\def\csname val@t_estimator\endcsname{177}
+\expandafter\def\csname val@t99_estimator\endcsname{360}
+\expandafter\def\csname val@t_admission5\endcsname{37}
+\expandafter\def\csname val@t99_admission5\endcsname{92}
+\expandafter\def\csname val@t_backup\endcsname{17}
+\expandafter\def\csname val@t99_backup\endcsname{44}
+\expandafter\def\csname val@t_election\endcsname{48}
+\expandafter\def\csname val@t99_election\endcsname{108}
+\expandafter\def\csname val@t_audit2\endcsname{87}
+\expandafter\def\csname val@t99_audit2\endcsname{146}
+\expandafter\def\csname val@t_audit5\endcsname{93}
+\expandafter\def\csname val@t99_audit5\endcsname{158}
+\expandafter\def\csname val@ph_vote_min\endcsname{0.21}
+\expandafter\def\csname val@ph_vote_max\endcsname{0.71}
+\expandafter\def\csname val@ph_vote_nbetter\endcsname{36}
+\expandafter\def\csname val@ph_vote_nworse\endcsname{0}
+\expandafter\def\csname val@ph_vote_ncell\endcsname{36}
+\expandafter\def\csname val@ph_vote_rho0\endcsname{0.63--0.71}
+\expandafter\def\csname val@ph_vote_rho1\endcsname{0.21--0.41}
+\expandafter\def\csname val@ph_vote_slope_rho\endcsname{-0.95 (-1.00 to -0.89)}
+\expandafter\def\csname val@ph_vote_slope_d\endcsname{-0.10 (-0.12 to -0.08)}
+\expandafter\def\csname val@ph_dictator_min\endcsname{0.25}
+\expandafter\def\csname val@ph_dictator_max\endcsname{1.29}
+\expandafter\def\csname val@ph_dictator_nbetter\endcsname{28}
+\expandafter\def\csname val@ph_dictator_nworse\endcsname{2}
+\expandafter\def\csname val@ph_dictator_ncell\endcsname{36}
+\expandafter\def\csname val@ph_dictator_rho0\endcsname{0.25--0.78}
+\expandafter\def\csname val@ph_dictator_rho1\endcsname{0.76--1.29}
+\expandafter\def\csname val@ph_dictator_slope_rho\endcsname{0.61 (0.52 to 0.69)}
+\expandafter\def\csname val@ph_dictator_slope_d\endcsname{-0.01 (-0.03 to 0.01)}
+\expandafter\def\csname val@ph_republic_min\endcsname{0.55}
+\expandafter\def\csname val@ph_republic_max\endcsname{0.86}
+\expandafter\def\csname val@ph_republic_nbetter\endcsname{36}
+\expandafter\def\csname val@ph_republic_nworse\endcsname{0}
+\expandafter\def\csname val@ph_republic_ncell\endcsname{36}
+\expandafter\def\csname val@ph_republic_rho0\endcsname{0.61--0.86}
+\expandafter\def\csname val@ph_republic_rho1\endcsname{0.55--0.80}
+\expandafter\def\csname val@ph_republic_slope_rho\endcsname{-0.19 (-0.23 to -0.15)}
+\expandafter\def\csname val@ph_republic_slope_d\endcsname{0.03 (0.01 to 0.04)}
+\expandafter\def\csname val@ph_selector_min\endcsname{0.32}
+\expandafter\def\csname val@ph_selector_max\endcsname{1.16}
+\expandafter\def\csname val@ph_selector_nbetter\endcsname{16}
+\expandafter\def\csname val@ph_selector_nworse\endcsname{3}
+\expandafter\def\csname val@ph_selector_ncell\endcsname{36}
+\expandafter\def\csname val@ph_selector_rho0\endcsname{0.32--0.98}
+\expandafter\def\csname val@ph_selector_rho1\endcsname{0.88--1.16}
+\expandafter\def\csname val@ph_selector_slope_rho\endcsname{0.26 (0.21 to 0.31)}
+\expandafter\def\csname val@ph_selector_slope_d\endcsname{-0.05 (-0.07 to -0.03)}
+\expandafter\def\csname val@ph_switch_matched_min\endcsname{0.47}
+\expandafter\def\csname val@ph_switch_matched_max\endcsname{2.14}
+\expandafter\def\csname val@ph_switch_matched_nbetter\endcsname{17}
+\expandafter\def\csname val@ph_switch_matched_nworse\endcsname{8}
+\expandafter\def\csname val@ph_switch_matched_ncell\endcsname{36}
+\expandafter\def\csname val@ph_switch_matched_rho0\endcsname{0.47--0.78}
+\expandafter\def\csname val@ph_switch_matched_rho1\endcsname{0.84--2.14}
+\expandafter\def\csname val@ph_switch_matched_slope_rho\endcsname{0.79 (0.71 to 0.87)}
+\expandafter\def\csname val@ph_switch_matched_slope_d\endcsname{0.07 (0.04 to 0.09)}
+\expandafter\def\csname val@ph_runnerup_review_min\endcsname{0.24}
+\expandafter\def\csname val@ph_runnerup_review_max\endcsname{0.78}
+\expandafter\def\csname val@ph_runnerup_review_nbetter\endcsname{36}
+\expandafter\def\csname val@ph_runnerup_review_nworse\endcsname{0}
+\expandafter\def\csname val@ph_runnerup_review_ncell\endcsname{36}
+\expandafter\def\csname val@ph_runnerup_review_rho0\endcsname{0.72--0.78}
+\expandafter\def\csname val@ph_runnerup_review_rho1\endcsname{0.24--0.45}
+\expandafter\def\csname val@ph_runnerup_review_slope_rho\endcsname{-0.91 (-0.97 to -0.86)}
+\expandafter\def\csname val@ph_runnerup_review_slope_d\endcsname{-0.09 (-0.11 to -0.07)}
+\expandafter\def\csname val@ph_random_review_min\endcsname{0.47}
+\expandafter\def\csname val@ph_random_review_max\endcsname{0.73}
+\expandafter\def\csname val@ph_random_review_nbetter\endcsname{36}
+\expandafter\def\csname val@ph_random_review_nworse\endcsname{0}
+\expandafter\def\csname val@ph_random_review_ncell\endcsname{36}
+\expandafter\def\csname val@ph_random_review_rho0\endcsname{0.50--0.73}
+\expandafter\def\csname val@ph_random_review_rho1\endcsname{0.48--0.63}
+\expandafter\def\csname val@ph_random_review_slope_rho\endcsname{-0.19 (-0.23 to -0.15)}
+\expandafter\def\csname val@ph_random_review_slope_d\endcsname{-0.07 (-0.08 to -0.06)}
+\expandafter\def\csname val@ph_lookahead_all_min\endcsname{0.31}
+\expandafter\def\csname val@ph_lookahead_all_max\endcsname{3.83}
+\expandafter\def\csname val@ph_lookahead_all_nbetter\endcsname{16}
+\expandafter\def\csname val@ph_lookahead_all_nworse\endcsname{12}
+\expandafter\def\csname val@ph_lookahead_all_ncell\endcsname{36}
+\expandafter\def\csname val@ph_lookahead_all_rho0\endcsname{0.31--0.70}
+\expandafter\def\csname val@ph_lookahead_all_rho1\endcsname{0.93--3.83}
+\expandafter\def\csname val@ph_lookahead_all_slope_rho\endcsname{1.38 (1.29 to 1.47)}
+\expandafter\def\csname val@ph_lookahead_all_slope_d\endcsname{0.08 (0.05 to 0.12)}
+\expandafter\def\csname val@ph_context_min\endcsname{0.42}
+\expandafter\def\csname val@ph_context_max\endcsname{0.91}
+\expandafter\def\csname val@ph_context_nbetter\endcsname{36}
+\expandafter\def\csname val@ph_context_nworse\endcsname{0}
+\expandafter\def\csname val@ph_context_ncell\endcsname{36}
+\expandafter\def\csname val@ph_context_rho0\endcsname{0.66--0.91}
+\expandafter\def\csname val@ph_context_rho1\endcsname{0.42--0.52}
+\expandafter\def\csname val@ph_context_slope_rho\endcsname{-0.59 (-0.65 to -0.53)}
+\expandafter\def\csname val@ph_context_slope_d\endcsname{-0.03 (-0.04 to -0.01)}
+\expandafter\def\csname val@pl_vote_acc\endcsname{16}
+\expandafter\def\csname val@pl_vote_accfit\endcsname{16}
+\expandafter\def\csname val@pl_vote_maj\endcsname{16}
+\expandafter\def\csname val@pl_vote_corr\endcsname{0.97}
+\expandafter\def\csname val@pl_vote_min\endcsname{0.18}
+\expandafter\def\csname val@pl_vote_max\endcsname{0.82}
+\expandafter\def\csname val@pl_dictator_acc\endcsname{15}
+\expandafter\def\csname val@pl_dictator_accfit\endcsname{14}
+\expandafter\def\csname val@pl_dictator_maj\endcsname{14}
+\expandafter\def\csname val@pl_dictator_corr\endcsname{0.95}
+\expandafter\def\csname val@pl_dictator_min\endcsname{0.36}
+\expandafter\def\csname val@pl_dictator_max\endcsname{1.44}
+\expandafter\def\csname val@pl_republic_acc\endcsname{16}
+\expandafter\def\csname val@pl_republic_accfit\endcsname{16}
+\expandafter\def\csname val@pl_republic_maj\endcsname{16}
+\expandafter\def\csname val@pl_republic_corr\endcsname{0.68}
+\expandafter\def\csname val@pl_republic_min\endcsname{0.52}
+\expandafter\def\csname val@pl_republic_max\endcsname{0.98}
+\expandafter\def\csname val@pl_selector_acc\endcsname{14}
+\expandafter\def\csname val@pl_selector_accfit\endcsname{12}
+\expandafter\def\csname val@pl_selector_maj\endcsname{13}
+\expandafter\def\csname val@pl_selector_corr\endcsname{0.95}
+\expandafter\def\csname val@pl_selector_min\endcsname{0.27}
+\expandafter\def\csname val@pl_selector_max\endcsname{1.23}
+\expandafter\def\csname val@pl_switch_matched_acc\endcsname{14}
+\expandafter\def\csname val@pl_switch_matched_accfit\endcsname{13}
+\expandafter\def\csname val@pl_switch_matched_maj\endcsname{9}
+\expandafter\def\csname val@pl_switch_matched_corr\endcsname{0.94}
+\expandafter\def\csname val@pl_switch_matched_min\endcsname{0.33}
+\expandafter\def\csname val@pl_switch_matched_max\endcsname{2.30}
+\expandafter\def\csname val@ho_link_dictator\endcsname{1.04 (1.02--1.05)}
+\expandafter\def\csname val@hored_link_dictator\endcsname{-4}
+\expandafter\def\csname val@hor_link_dictator\endcsname{1.04}
+\expandafter\def\csname val@ho_link_vote\endcsname{0.82 (0.80--0.83)}
+\expandafter\def\csname val@hored_link_vote\endcsname{18}
+\expandafter\def\csname val@hor_link_vote\endcsname{0.82}
+\expandafter\def\csname val@ho_link_median\endcsname{0.84 (0.82--0.85)}
+\expandafter\def\csname val@hored_link_median\endcsname{16}
+\expandafter\def\csname val@hor_link_median\endcsname{0.84}
+\expandafter\def\csname val@ho_link_mean\endcsname{0.88 (0.86--0.89)}
+\expandafter\def\csname val@hored_link_mean\endcsname{12}
+\expandafter\def\csname val@hor_link_mean\endcsname{0.88}
+\expandafter\def\csname val@ho_link_trimmed\endcsname{0.84 (0.82--0.86)}
+\expandafter\def\csname val@hored_link_trimmed\endcsname{16}
+\expandafter\def\csname val@hor_link_trimmed\endcsname{0.84}
+\expandafter\def\csname val@ho_link_plurality\endcsname{0.48 (0.46--0.49)}
+\expandafter\def\csname val@hored_link_plurality\endcsname{52}
+\expandafter\def\csname val@hor_link_plurality\endcsname{0.48}
+\expandafter\def\csname val@ho_link_republic\endcsname{1.00 (0.98--1.02)}
+\expandafter\def\csname val@hored_link_republic\endcsname{-0}
+\expandafter\def\csname val@hor_link_republic\endcsname{1.00}
+\expandafter\def\csname val@ho_link_context\endcsname{0.92 (0.91--0.93)}
+\expandafter\def\csname val@hored_link_context\endcsname{8}
+\expandafter\def\csname val@hor_link_context\endcsname{0.92}
+\expandafter\def\csname val@ho_link_selector\endcsname{0.99 (0.97--1.01)}
+\expandafter\def\csname val@hored_link_selector\endcsname{1}
+\expandafter\def\csname val@hor_link_selector\endcsname{0.99}
+\expandafter\def\csname val@ho_link_mixture\endcsname{1.03 (1.01--1.04)}
+\expandafter\def\csname val@hored_link_mixture\endcsname{-3}
+\expandafter\def\csname val@hor_link_mixture\endcsname{1.03}
+\expandafter\def\csname val@ho_link_republic_appeal\endcsname{1.13 (1.12--1.14)}
+\expandafter\def\csname val@hored_link_republic_appeal\endcsname{-13}
+\expandafter\def\csname val@hor_link_republic_appeal\endcsname{1.13}
+\expandafter\def\csname val@ho_link_context_appeal\endcsname{1.06 (1.06--1.07)}
+\expandafter\def\csname val@hored_link_context_appeal\endcsname{-6}
+\expandafter\def\csname val@hor_link_context_appeal\endcsname{1.06}
+\expandafter\def\csname val@ho_link_switch_matched\endcsname{0.77 (0.75--0.79)}
+\expandafter\def\csname val@hored_link_switch_matched\endcsname{23}
+\expandafter\def\csname val@hor_link_switch_matched\endcsname{0.77}
+\expandafter\def\csname val@ho_link_random_review\endcsname{0.83 (0.81--0.84)}
+\expandafter\def\csname val@hored_link_random_review\endcsname{17}
+\expandafter\def\csname val@hor_link_random_review\endcsname{0.83}
+\expandafter\def\csname val@ho_link_runnerup_review\endcsname{0.83 (0.82--0.83)}
+\expandafter\def\csname val@hored_link_runnerup_review\endcsname{17}
+\expandafter\def\csname val@hor_link_runnerup_review\endcsname{0.83}
+\expandafter\def\csname val@ho_link_eta0\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@hored_link_eta0\endcsname{-0}
+\expandafter\def\csname val@hor_link_eta0\endcsname{1.00}
+\expandafter\def\csname val@ho_link_always\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@hored_link_always\endcsname{0}
+\expandafter\def\csname val@hor_link_always\endcsname{1.00}
+\expandafter\def\csname val@ho_link_switch_full\endcsname{0.77 (0.75--0.79)}
+\expandafter\def\csname val@hored_link_switch_full\endcsname{23}
+\expandafter\def\csname val@hor_link_switch_full\endcsname{0.77}
+\expandafter\def\csname val@ho_link_lookahead_all\endcsname{0.68 (0.66--0.70)}
+\expandafter\def\csname val@hored_link_lookahead_all\endcsname{32}
+\expandafter\def\csname val@hor_link_lookahead_all\endcsname{0.68}
+\expandafter\def\csname val@ho_link_minimax\endcsname{0.02 (0.02--0.02)}
+\expandafter\def\csname val@hored_link_minimax\endcsname{98}
+\expandafter\def\csname val@hor_link_minimax\endcsname{0.02}
+\expandafter\def\csname val@ho_link_viol\endcsname{0}
+\expandafter\def\csname val@ho_link_unsound\endcsname{0}
+\expandafter\def\csname val@ho_link_best\endcsname{solo disturbance observer}
+\expandafter\def\csname val@ho_link_faults_dictator\endcsname{0.75 (0.66--0.84)}
+\expandafter\def\csname val@hored_link_faults_dictator\endcsname{25}
+\expandafter\def\csname val@hor_link_faults_dictator\endcsname{0.75}
+\expandafter\def\csname val@ho_link_faults_vote\endcsname{0.38 (0.34--0.42)}
+\expandafter\def\csname val@hored_link_faults_vote\endcsname{62}
+\expandafter\def\csname val@hor_link_faults_vote\endcsname{0.38}
+\expandafter\def\csname val@ho_link_faults_median\endcsname{0.41 (0.37--0.45)}
+\expandafter\def\csname val@hored_link_faults_median\endcsname{59}
+\expandafter\def\csname val@hor_link_faults_median\endcsname{0.41}
+\expandafter\def\csname val@ho_link_faults_mean\endcsname{0.40 (0.37--0.42)}
+\expandafter\def\csname val@hored_link_faults_mean\endcsname{60}
+\expandafter\def\csname val@hor_link_faults_mean\endcsname{0.40}
+\expandafter\def\csname val@ho_link_faults_trimmed\endcsname{0.46 (0.42--0.51)}
+\expandafter\def\csname val@hored_link_faults_trimmed\endcsname{54}
+\expandafter\def\csname val@hor_link_faults_trimmed\endcsname{0.46}
+\expandafter\def\csname val@ho_link_faults_plurality\endcsname{0.21 (0.18--0.23)}
+\expandafter\def\csname val@hored_link_faults_plurality\endcsname{79}
+\expandafter\def\csname val@hor_link_faults_plurality\endcsname{0.21}
+\expandafter\def\csname val@ho_link_faults_republic\endcsname{0.83 (0.79--0.87)}
+\expandafter\def\csname val@hored_link_faults_republic\endcsname{17}
+\expandafter\def\csname val@hor_link_faults_republic\endcsname{0.83}
+\expandafter\def\csname val@ho_link_faults_context\endcsname{0.61 (0.56--0.67)}
+\expandafter\def\csname val@hored_link_faults_context\endcsname{39}
+\expandafter\def\csname val@hor_link_faults_context\endcsname{0.61}
+\expandafter\def\csname val@ho_link_faults_selector\endcsname{0.92 (0.85--1.00)}
+\expandafter\def\csname val@hored_link_faults_selector\endcsname{8}
+\expandafter\def\csname val@hor_link_faults_selector\endcsname{0.92}
+\expandafter\def\csname val@ho_link_faults_mixture\endcsname{0.58 (0.54--0.63)}
+\expandafter\def\csname val@hored_link_faults_mixture\endcsname{42}
+\expandafter\def\csname val@hor_link_faults_mixture\endcsname{0.58}
+\expandafter\def\csname val@ho_link_faults_republic_appeal\endcsname{1.54 (1.46--1.62)}
+\expandafter\def\csname val@hored_link_faults_republic_appeal\endcsname{-54}
+\expandafter\def\csname val@hor_link_faults_republic_appeal\endcsname{1.54}
+\expandafter\def\csname val@ho_link_faults_context_appeal\endcsname{1.39 (1.34--1.46)}
+\expandafter\def\csname val@hored_link_faults_context_appeal\endcsname{-39}
+\expandafter\def\csname val@hor_link_faults_context_appeal\endcsname{1.39}
+\expandafter\def\csname val@ho_link_faults_switch_matched\endcsname{1.21 (1.08--1.36)}
+\expandafter\def\csname val@hored_link_faults_switch_matched\endcsname{-21}
+\expandafter\def\csname val@hor_link_faults_switch_matched\endcsname{1.21}
+\expandafter\def\csname val@ho_link_faults_random_review\endcsname{0.59 (0.56--0.62)}
+\expandafter\def\csname val@hored_link_faults_random_review\endcsname{41}
+\expandafter\def\csname val@hor_link_faults_random_review\endcsname{0.59}
+\expandafter\def\csname val@ho_link_faults_runnerup_review\endcsname{0.42 (0.38--0.46)}
+\expandafter\def\csname val@hored_link_faults_runnerup_review\endcsname{58}
+\expandafter\def\csname val@hor_link_faults_runnerup_review\endcsname{0.42}
+\expandafter\def\csname val@ho_link_faults_eta0\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@hored_link_faults_eta0\endcsname{-0}
+\expandafter\def\csname val@hor_link_faults_eta0\endcsname{1.00}
+\expandafter\def\csname val@ho_link_faults_always\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@hored_link_faults_always\endcsname{0}
+\expandafter\def\csname val@hor_link_faults_always\endcsname{1.00}
+\expandafter\def\csname val@ho_link_faults_switch_full\endcsname{1.21 (1.08--1.37)}
+\expandafter\def\csname val@hored_link_faults_switch_full\endcsname{-21}
+\expandafter\def\csname val@hor_link_faults_switch_full\endcsname{1.21}
+\expandafter\def\csname val@ho_link_faults_lookahead_all\endcsname{1.22 (1.05--1.42)}
+\expandafter\def\csname val@hored_link_faults_lookahead_all\endcsname{-22}
+\expandafter\def\csname val@hor_link_faults_lookahead_all\endcsname{1.22}
+\expandafter\def\csname val@ho_link_faults_minimax\endcsname{0.06 (0.05--0.08)}
+\expandafter\def\csname val@hored_link_faults_minimax\endcsname{94}
+\expandafter\def\csname val@hor_link_faults_minimax\endcsname{0.06}
+\expandafter\def\csname val@ho_link_faults_viol\endcsname{0}
+\expandafter\def\csname val@ho_link_faults_unsound\endcsname{0}
+\expandafter\def\csname val@ho_link_faults_best\endcsname{fixed-weight vote + appeal}
+\expandafter\def\csname val@st_noise_x2_vote\endcsname{0.41 (0.37--0.46)}
+\expandafter\def\csname val@str_noise_x2_vote\endcsname{0.41}
+\expandafter\def\csname val@st_noise_x2_dictator\endcsname{0.65 (0.57--0.74)}
+\expandafter\def\csname val@str_noise_x2_dictator\endcsname{0.65}
+\expandafter\def\csname val@st_noise_x2_switch_matched\endcsname{0.90 (0.79--1.03)}
+\expandafter\def\csname val@str_noise_x2_switch_matched\endcsname{0.90}
+\expandafter\def\csname val@st_noise_x2_republic\endcsname{0.66 (0.63--0.70)}
+\expandafter\def\csname val@str_noise_x2_republic\endcsname{0.66}
+\expandafter\def\csname val@st_noise_x2_lookahead_all\endcsname{0.76 (0.66--0.89)}
+\expandafter\def\csname val@str_noise_x2_lookahead_all\endcsname{0.76}
+\expandafter\def\csname val@st_noise_x2_viol\endcsname{0}
+\expandafter\def\csname val@st_noise_x2_incons\endcsname{0}
+\expandafter\def\csname val@st_noise_x2_backup\endcsname{0.00}
+\expandafter\def\csname val@st_noise_x5_vote\endcsname{0.34 (0.30--0.39)}
+\expandafter\def\csname val@str_noise_x5_vote\endcsname{0.34}
+\expandafter\def\csname val@st_noise_x5_dictator\endcsname{0.65 (0.60--0.70)}
+\expandafter\def\csname val@str_noise_x5_dictator\endcsname{0.65}
+\expandafter\def\csname val@st_noise_x5_switch_matched\endcsname{0.89 (0.83--0.96)}
+\expandafter\def\csname val@str_noise_x5_switch_matched\endcsname{0.89}
+\expandafter\def\csname val@st_noise_x5_republic\endcsname{0.50 (0.47--0.53)}
+\expandafter\def\csname val@str_noise_x5_republic\endcsname{0.50}
+\expandafter\def\csname val@st_noise_x5_lookahead_all\endcsname{0.85 (0.76--0.96)}
+\expandafter\def\csname val@str_noise_x5_lookahead_all\endcsname{0.85}
+\expandafter\def\csname val@st_noise_x5_viol\endcsname{0}
+\expandafter\def\csname val@st_noise_x5_incons\endcsname{0}
+\expandafter\def\csname val@st_noise_x5_backup\endcsname{0.00}
+\expandafter\def\csname val@st_glitch_out_vote\endcsname{0.52 (0.46--0.57)}
+\expandafter\def\csname val@str_glitch_out_vote\endcsname{0.52}
+\expandafter\def\csname val@st_glitch_out_dictator\endcsname{0.86 (0.81--0.92)}
+\expandafter\def\csname val@str_glitch_out_dictator\endcsname{0.86}
+\expandafter\def\csname val@st_glitch_out_switch_matched\endcsname{1.02 (0.95--1.10)}
+\expandafter\def\csname val@str_glitch_out_switch_matched\endcsname{1.02}
+\expandafter\def\csname val@st_glitch_out_republic\endcsname{0.95 (0.90--1.00)}
+\expandafter\def\csname val@str_glitch_out_republic\endcsname{0.95}
+\expandafter\def\csname val@st_glitch_out_lookahead_all\endcsname{1.03 (0.93--1.14)}
+\expandafter\def\csname val@str_glitch_out_lookahead_all\endcsname{1.03}
+\expandafter\def\csname val@st_glitch_out_viol\endcsname{0}
+\expandafter\def\csname val@st_glitch_out_incons\endcsname{259}
+\expandafter\def\csname val@st_glitch_out_backup\endcsname{0.00}
+\expandafter\def\csname val@st_glitch_freq_vote\endcsname{0.42 (0.38--0.47)}
+\expandafter\def\csname val@str_glitch_freq_vote\endcsname{0.42}
+\expandafter\def\csname val@st_glitch_freq_dictator\endcsname{0.78 (0.71--0.85)}
+\expandafter\def\csname val@str_glitch_freq_dictator\endcsname{0.78}
+\expandafter\def\csname val@st_glitch_freq_switch_matched\endcsname{1.04 (0.95--1.13)}
+\expandafter\def\csname val@str_glitch_freq_switch_matched\endcsname{1.04}
+\expandafter\def\csname val@st_glitch_freq_republic\endcsname{0.87 (0.82--0.93)}
+\expandafter\def\csname val@str_glitch_freq_republic\endcsname{0.87}
+\expandafter\def\csname val@st_glitch_freq_lookahead_all\endcsname{1.03 (0.91--1.17)}
+\expandafter\def\csname val@str_glitch_freq_lookahead_all\endcsname{1.03}
+\expandafter\def\csname val@st_glitch_freq_viol\endcsname{0}
+\expandafter\def\csname val@st_glitch_freq_incons\endcsname{0}
+\expandafter\def\csname val@st_glitch_freq_backup\endcsname{0.00}
+\expandafter\def\csname val@st_load_freq_vote\endcsname{0.38 (0.35--0.42)}
+\expandafter\def\csname val@str_load_freq_vote\endcsname{0.38}
+\expandafter\def\csname val@st_load_freq_dictator\endcsname{0.77 (0.72--0.82)}
+\expandafter\def\csname val@str_load_freq_dictator\endcsname{0.77}
+\expandafter\def\csname val@st_load_freq_switch_matched\endcsname{0.90 (0.83--0.97)}
+\expandafter\def\csname val@str_load_freq_switch_matched\endcsname{0.90}
+\expandafter\def\csname val@st_load_freq_republic\endcsname{0.72 (0.68--0.75)}
+\expandafter\def\csname val@str_load_freq_republic\endcsname{0.72}
+\expandafter\def\csname val@st_load_freq_lookahead_all\endcsname{0.94 (0.84--1.06)}
+\expandafter\def\csname val@str_load_freq_lookahead_all\endcsname{0.94}
+\expandafter\def\csname val@st_load_freq_viol\endcsname{0}
+\expandafter\def\csname val@st_load_freq_incons\endcsname{0}
+\expandafter\def\csname val@st_load_freq_backup\endcsname{0.00}
+\expandafter\def\csname val@st_delay1_vote\endcsname{0.75 (0.63--0.91)}
+\expandafter\def\csname val@str_delay1_vote\endcsname{0.75}
+\expandafter\def\csname val@st_delay1_dictator\endcsname{0.00 (0.00--0.00)}
+\expandafter\def\csname val@str_delay1_dictator\endcsname{0.00}
+\expandafter\def\csname val@st_delay1_switch_matched\endcsname{1.30 (1.12--1.51)}
+\expandafter\def\csname val@str_delay1_switch_matched\endcsname{1.30}
+\expandafter\def\csname val@st_delay1_republic\endcsname{0.61 (0.56--0.66)}
+\expandafter\def\csname val@str_delay1_republic\endcsname{0.61}
+\expandafter\def\csname val@st_delay1_lookahead_all\endcsname{0.45 (0.36--0.55)}
+\expandafter\def\csname val@str_delay1_lookahead_all\endcsname{0.45}
+\expandafter\def\csname val@st_delay1_viol\endcsname{722}
+\expandafter\def\csname val@st_delay1_incons\endcsname{4835}
+\expandafter\def\csname val@st_delay1_backup\endcsname{0.00}
+\expandafter\def\csname val@st_inertia_out_vote\endcsname{0.33 (0.30--0.37)}
+\expandafter\def\csname val@str_inertia_out_vote\endcsname{0.33}
+\expandafter\def\csname val@st_inertia_out_dictator\endcsname{0.71 (0.65--0.76)}
+\expandafter\def\csname val@str_inertia_out_dictator\endcsname{0.71}
+\expandafter\def\csname val@st_inertia_out_switch_matched\endcsname{1.15 (1.05--1.27)}
+\expandafter\def\csname val@str_inertia_out_switch_matched\endcsname{1.15}
+\expandafter\def\csname val@st_inertia_out_republic\endcsname{0.64 (0.59--0.69)}
+\expandafter\def\csname val@str_inertia_out_republic\endcsname{0.64}
+\expandafter\def\csname val@st_inertia_out_lookahead_all\endcsname{1.25 (1.11--1.41)}
+\expandafter\def\csname val@str_inertia_out_lookahead_all\endcsname{1.25}
+\expandafter\def\csname val@st_inertia_out_viol\endcsname{0}
+\expandafter\def\csname val@st_inertia_out_incons\endcsname{0}
+\expandafter\def\csname val@st_inertia_out_backup\endcsname{0.00}
+\expandafter\def\csname val@st_stale_seat_vote\endcsname{0.70 (0.68--0.72)}
+\expandafter\def\csname val@str_stale_seat_vote\endcsname{0.70}
+\expandafter\def\csname val@st_stale_seat_dictator\endcsname{0.55 (0.40--0.71)}
+\expandafter\def\csname val@str_stale_seat_dictator\endcsname{0.55}
+\expandafter\def\csname val@st_stale_seat_switch_matched\endcsname{0.77 (0.74--0.80)}
+\expandafter\def\csname val@str_stale_seat_switch_matched\endcsname{0.77}
+\expandafter\def\csname val@st_stale_seat_republic\endcsname{0.87 (0.85--0.90)}
+\expandafter\def\csname val@str_stale_seat_republic\endcsname{0.87}
+\expandafter\def\csname val@st_stale_seat_lookahead_all\endcsname{0.71 (0.68--0.74)}
+\expandafter\def\csname val@str_stale_seat_lookahead_all\endcsname{0.71}
+\expandafter\def\csname val@st_stale_seat_viol\endcsname{0}
+\expandafter\def\csname val@st_stale_seat_incons\endcsname{0}
+\expandafter\def\csname val@st_stale_seat_backup\endcsname{0.00}
+\expandafter\def\csname val@st_saboteur_vote\endcsname{0.73 (0.69--0.79)}
+\expandafter\def\csname val@str_saboteur_vote\endcsname{0.73}
+\expandafter\def\csname val@st_saboteur_dictator\endcsname{0.07 (0.02--0.23)}
+\expandafter\def\csname val@str_saboteur_dictator\endcsname{0.07}
+\expandafter\def\csname val@st_saboteur_switch_matched\endcsname{0.52 (0.48--0.55)}
+\expandafter\def\csname val@str_saboteur_switch_matched\endcsname{0.52}
+\expandafter\def\csname val@st_saboteur_republic\endcsname{0.53 (0.40--0.70)}
+\expandafter\def\csname val@str_saboteur_republic\endcsname{0.53}
+\expandafter\def\csname val@st_saboteur_lookahead_all\endcsname{0.22 (0.19--0.25)}
+\expandafter\def\csname val@str_saboteur_lookahead_all\endcsname{0.22}
+\expandafter\def\csname val@st_saboteur_viol\endcsname{0}
+\expandafter\def\csname val@st_saboteur_incons\endcsname{0}
+\expandafter\def\csname val@st_saboteur_backup\endcsname{0.00}
+\expandafter\def\csname val@st_unanimous_vote\endcsname{0.21 (0.20--0.22)}
+\expandafter\def\csname val@str_unanimous_vote\endcsname{0.21}
+\expandafter\def\csname val@st_unanimous_dictator\endcsname{1.10 (1.07--1.14)}
+\expandafter\def\csname val@str_unanimous_dictator\endcsname{1.10}
+\expandafter\def\csname val@st_unanimous_switch_matched\endcsname{0.95 (0.93--0.97)}
+\expandafter\def\csname val@str_unanimous_switch_matched\endcsname{0.95}
+\expandafter\def\csname val@st_unanimous_republic\endcsname{0.48 (0.47--0.50)}
+\expandafter\def\csname val@str_unanimous_republic\endcsname{0.48}
+\expandafter\def\csname val@st_unanimous_lookahead_all\endcsname{0.96 (0.94--0.99)}
+\expandafter\def\csname val@str_unanimous_lookahead_all\endcsname{0.96}
+\expandafter\def\csname val@st_unanimous_viol\endcsname{0}
+\expandafter\def\csname val@st_unanimous_incons\endcsname{0}
+\expandafter\def\csname val@st_unanimous_backup\endcsname{0.00}
+\expandafter\def\csname val@st_majority3_vote\endcsname{0.22 (0.20--0.25)}
+\expandafter\def\csname val@str_majority3_vote\endcsname{0.22}
+\expandafter\def\csname val@st_majority3_dictator\endcsname{0.70 (0.62--0.80)}
+\expandafter\def\csname val@str_majority3_dictator\endcsname{0.70}
+\expandafter\def\csname val@st_majority3_switch_matched\endcsname{1.15 (1.04--1.26)}
+\expandafter\def\csname val@str_majority3_switch_matched\endcsname{1.15}
+\expandafter\def\csname val@st_majority3_republic\endcsname{0.68 (0.60--0.77)}
+\expandafter\def\csname val@str_majority3_republic\endcsname{0.68}
+\expandafter\def\csname val@st_majority3_lookahead_all\endcsname{1.20 (1.10--1.31)}
+\expandafter\def\csname val@str_majority3_lookahead_all\endcsname{1.20}
+\expandafter\def\csname val@st_majority3_viol\endcsname{0}
+\expandafter\def\csname val@st_majority3_incons\endcsname{0}
+\expandafter\def\csname val@st_majority3_backup\endcsname{0.00}
+\expandafter\def\csname val@st_fault_rate3_vote\endcsname{0.23 (0.21--0.26)}
+\expandafter\def\csname val@str_fault_rate3_vote\endcsname{0.23}
+\expandafter\def\csname val@st_fault_rate3_dictator\endcsname{0.66 (0.59--0.74)}
+\expandafter\def\csname val@str_fault_rate3_dictator\endcsname{0.66}
+\expandafter\def\csname val@st_fault_rate3_switch_matched\endcsname{1.31 (1.16--1.48)}
+\expandafter\def\csname val@str_fault_rate3_switch_matched\endcsname{1.31}
+\expandafter\def\csname val@st_fault_rate3_republic\endcsname{0.64 (0.59--0.69)}
+\expandafter\def\csname val@str_fault_rate3_republic\endcsname{0.64}
+\expandafter\def\csname val@st_fault_rate3_lookahead_all\endcsname{1.52 (1.29--1.79)}
+\expandafter\def\csname val@str_fault_rate3_lookahead_all\endcsname{1.52}
+\expandafter\def\csname val@st_fault_rate3_viol\endcsname{0}
+\expandafter\def\csname val@st_fault_rate3_incons\endcsname{0}
+\expandafter\def\csname val@st_fault_rate3_backup\endcsname{0.00}
+\expandafter\def\csname val@abl_ef_H10_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_H10_appeal_ci\endcsname{0.36 (0.33--0.40)}
+\expandafter\def\csname val@abl_ef_H10_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_H10_appeal_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_H10_lookahead_all\endcsname{0.32}
+\expandafter\def\csname val@abl_ef_H10_lookahead_all_ci\endcsname{0.32 (0.26--0.39)}
+\expandafter\def\csname val@abl_ef_H10_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_H10_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_H15_appeal\endcsname{0.35}
+\expandafter\def\csname val@abl_ef_H15_appeal_ci\endcsname{0.35 (0.32--0.39)}
+\expandafter\def\csname val@abl_ef_H15_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_H15_appeal_upheld\endcsname{52}
+\expandafter\def\csname val@abl_ef_H15_lookahead_all\endcsname{0.31}
+\expandafter\def\csname val@abl_ef_H15_lookahead_all_ci\endcsname{0.31 (0.25--0.38)}
+\expandafter\def\csname val@abl_ef_H15_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_H15_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_H25_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_H25_appeal_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_H25_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_H25_appeal_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_H25_lookahead_all\endcsname{0.35}
+\expandafter\def\csname val@abl_ef_H25_lookahead_all_ci\endcsname{0.35 (0.28--0.42)}
+\expandafter\def\csname val@abl_ef_H25_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_H25_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_H5_appeal\endcsname{0.40}
+\expandafter\def\csname val@abl_ef_H5_appeal_ci\endcsname{0.40 (0.36--0.44)}
+\expandafter\def\csname val@abl_ef_H5_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_H5_appeal_upheld\endcsname{46}
+\expandafter\def\csname val@abl_ef_H5_lookahead_all\endcsname{0.32}
+\expandafter\def\csname val@abl_ef_H5_lookahead_all_ci\endcsname{0.32 (0.26--0.39)}
+\expandafter\def\csname val@abl_ef_H5_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_H5_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop-_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_drop-_appeal_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_drop-_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop-_appeal_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_drop-_vote\endcsname{1.00}
+\expandafter\def\csname val@abl_ef_drop-_vote_ci\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@abl_ef_drop-_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop-_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop0_appeal\endcsname{0.40}
+\expandafter\def\csname val@abl_ef_drop0_appeal_ci\endcsname{0.40 (0.36--0.44)}
+\expandafter\def\csname val@abl_ef_drop0_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop0_appeal_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_drop0_vote\endcsname{1.70}
+\expandafter\def\csname val@abl_ef_drop0_vote_ci\endcsname{1.70 (1.64--1.75)}
+\expandafter\def\csname val@abl_ef_drop0_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop0_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop1_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_drop1_appeal_ci\endcsname{0.36 (0.33--0.40)}
+\expandafter\def\csname val@abl_ef_drop1_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop1_appeal_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_drop1_vote\endcsname{1.04}
+\expandafter\def\csname val@abl_ef_drop1_vote_ci\endcsname{1.04 (0.98--1.11)}
+\expandafter\def\csname val@abl_ef_drop1_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop1_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop2_appeal\endcsname{0.34}
+\expandafter\def\csname val@abl_ef_drop2_appeal_ci\endcsname{0.34 (0.31--0.38)}
+\expandafter\def\csname val@abl_ef_drop2_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop2_appeal_upheld\endcsname{52}
+\expandafter\def\csname val@abl_ef_drop2_vote\endcsname{1.30}
+\expandafter\def\csname val@abl_ef_drop2_vote_ci\endcsname{1.30 (1.23--1.37)}
+\expandafter\def\csname val@abl_ef_drop2_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop2_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop3_appeal\endcsname{0.34}
+\expandafter\def\csname val@abl_ef_drop3_appeal_ci\endcsname{0.34 (0.31--0.38)}
+\expandafter\def\csname val@abl_ef_drop3_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop3_appeal_upheld\endcsname{48}
+\expandafter\def\csname val@abl_ef_drop3_vote\endcsname{1.10}
+\expandafter\def\csname val@abl_ef_drop3_vote_ci\endcsname{1.10 (1.03--1.19)}
+\expandafter\def\csname val@abl_ef_drop3_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop3_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop4_appeal\endcsname{0.40}
+\expandafter\def\csname val@abl_ef_drop4_appeal_ci\endcsname{0.40 (0.35--0.45)}
+\expandafter\def\csname val@abl_ef_drop4_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_drop4_appeal_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_drop4_vote\endcsname{1.43}
+\expandafter\def\csname val@abl_ef_drop4_vote_ci\endcsname{1.43 (1.35--1.52)}
+\expandafter\def\csname val@abl_ef_drop4_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_drop4_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_eta0.0001\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta0.0001_ci\endcsname{0.36 (0.33--0.40)}
+\expandafter\def\csname val@abl_ef_eta0.0001_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta0.0001_upheld\endcsname{16}
+\expandafter\def\csname val@abl_ef_eta0.0003\endcsname{0.38}
+\expandafter\def\csname val@abl_ef_eta0.0003_ci\endcsname{0.38 (0.34--0.43)}
+\expandafter\def\csname val@abl_ef_eta0.0003_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta0.0003_upheld\endcsname{6}
+\expandafter\def\csname val@abl_ef_eta0\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta0_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_eta0_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta0_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_eta1e-05\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta1e-05_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_eta1e-05_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta1e-05_upheld\endcsname{48}
+\expandafter\def\csname val@abl_ef_eta1e-06\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta1e-06_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_eta1e-06_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta1e-06_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_eta3e-05\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta3e-05_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_eta3e-05_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta3e-05_upheld\endcsname{35}
+\expandafter\def\csname val@abl_ef_eta3e-06\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_eta3e-06_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_eta3e-06_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_eta3e-06_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_kappa-0.2363\endcsname{0.38}
+\expandafter\def\csname val@abl_ef_kappa-0.2363_ci\endcsname{0.38 (0.35--0.42)}
+\expandafter\def\csname val@abl_ef_kappa-0.2363_heard\endcsname{80}
+\expandafter\def\csname val@abl_ef_kappa-0.2363_upheld\endcsname{41}
+\expandafter\def\csname val@abl_ef_kappa-1e+09\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_kappa-1e+09_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_kappa-1e+09_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_kappa-1e+09_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_kappa0.06922\endcsname{0.38}
+\expandafter\def\csname val@abl_ef_kappa0.06922_ci\endcsname{0.38 (0.35--0.42)}
+\expandafter\def\csname val@abl_ef_kappa0.06922_heard\endcsname{64}
+\expandafter\def\csname val@abl_ef_kappa0.06922_upheld\endcsname{34}
+\expandafter\def\csname val@abl_ef_kappa0.4669\endcsname{0.39}
+\expandafter\def\csname val@abl_ef_kappa0.4669_ci\endcsname{0.39 (0.35--0.43)}
+\expandafter\def\csname val@abl_ef_kappa0.4669_heard\endcsname{40}
+\expandafter\def\csname val@abl_ef_kappa0.4669_upheld\endcsname{23}
+\expandafter\def\csname val@abl_ef_kappa1e+09\endcsname{1.00}
+\expandafter\def\csname val@abl_ef_kappa1e+09_ci\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@abl_ef_kappa1e+09_heard\endcsname{0}
+\expandafter\def\csname val@abl_ef_kappa1e+09_upheld\endcsname{0}
+\expandafter\def\csname val@abl_ef_kappa20.53\endcsname{0.44}
+\expandafter\def\csname val@abl_ef_kappa20.53_ci\endcsname{0.44 (0.40--0.49)}
+\expandafter\def\csname val@abl_ef_kappa20.53_heard\endcsname{7}
+\expandafter\def\csname val@abl_ef_kappa20.53_upheld\endcsname{6}
+\expandafter\def\csname val@abl_ef_kappa6.844\endcsname{0.40}
+\expandafter\def\csname val@abl_ef_kappa6.844_ci\endcsname{0.40 (0.36--0.44)}
+\expandafter\def\csname val@abl_ef_kappa6.844_heard\endcsname{10}
+\expandafter\def\csname val@abl_ef_kappa6.844_upheld\endcsname{8}
+\expandafter\def\csname val@abl_ef_precedent\endcsname{0.48}
+\expandafter\def\csname val@abl_ef_precedent_ci\endcsname{0.48 (0.43--0.53)}
+\expandafter\def\csname val@abl_ef_precedent_heard\endcsname{77}
+\expandafter\def\csname val@abl_ef_precedent_upheld\endcsname{47}
+\expandafter\def\csname val@abl_ef_trigalways_chfarthest\endcsname{0.43}
+\expandafter\def\csname val@abl_ef_trigalways_chfarthest_ci\endcsname{0.43 (0.35--0.52)}
+\expandafter\def\csname val@abl_ef_trigalways_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigalways_chfarthest_upheld\endcsname{30}
+\expandafter\def\csname val@abl_ef_trigalways_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_trigalways_chpred_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_trigalways_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigalways_chpred_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_trigalways_chrandom\endcsname{0.64}
+\expandafter\def\csname val@abl_ef_trigalways_chrandom_ci\endcsname{0.64 (0.59--0.69)}
+\expandafter\def\csname val@abl_ef_trigalways_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigalways_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_ef_trigalways_chrunnerup\endcsname{0.84}
+\expandafter\def\csname val@abl_ef_trigalways_chrunnerup_ci\endcsname{0.84 (0.82--0.86)}
+\expandafter\def\csname val@abl_ef_trigalways_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigalways_chrunnerup_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_trigpred_chfarthest\endcsname{0.43}
+\expandafter\def\csname val@abl_ef_trigpred_chfarthest_ci\endcsname{0.43 (0.35--0.52)}
+\expandafter\def\csname val@abl_ef_trigpred_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigpred_chfarthest_upheld\endcsname{30}
+\expandafter\def\csname val@abl_ef_trigpred_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_trigpred_chpred_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_trigpred_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigpred_chpred_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_trigpred_chrandom\endcsname{0.64}
+\expandafter\def\csname val@abl_ef_trigpred_chrandom_ci\endcsname{0.64 (0.59--0.69)}
+\expandafter\def\csname val@abl_ef_trigpred_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigpred_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_ef_trigpred_chrunnerup\endcsname{0.84}
+\expandafter\def\csname val@abl_ef_trigpred_chrunnerup_ci\endcsname{0.84 (0.82--0.86)}
+\expandafter\def\csname val@abl_ef_trigpred_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigpred_chrunnerup_upheld\endcsname{50}
+\expandafter\def\csname val@abl_ef_trigrandom_chfarthest\endcsname{0.43}
+\expandafter\def\csname val@abl_ef_trigrandom_chfarthest_ci\endcsname{0.43 (0.35--0.52)}
+\expandafter\def\csname val@abl_ef_trigrandom_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigrandom_chfarthest_upheld\endcsname{30}
+\expandafter\def\csname val@abl_ef_trigrandom_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_ef_trigrandom_chpred_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_ef_trigrandom_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigrandom_chpred_upheld\endcsname{51}
+\expandafter\def\csname val@abl_ef_trigrandom_chrandom\endcsname{0.64}
+\expandafter\def\csname val@abl_ef_trigrandom_chrandom_ci\endcsname{0.64 (0.59--0.68)}
+\expandafter\def\csname val@abl_ef_trigrandom_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigrandom_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_ef_trigrandom_chrunnerup\endcsname{0.84}
+\expandafter\def\csname val@abl_ef_trigrandom_chrunnerup_ci\endcsname{0.84 (0.82--0.86)}
+\expandafter\def\csname val@abl_ef_trigrandom_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_ef_trigrandom_chrunnerup_upheld\endcsname{50}
+\expandafter\def\csname val@abl_tf_H10_appeal\endcsname{0.35}
+\expandafter\def\csname val@abl_tf_H10_appeal_ci\endcsname{0.35 (0.31--0.40)}
+\expandafter\def\csname val@abl_tf_H10_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_H10_appeal_upheld\endcsname{49}
+\expandafter\def\csname val@abl_tf_H10_lookahead_all\endcsname{0.22}
+\expandafter\def\csname val@abl_tf_H10_lookahead_all_ci\endcsname{0.22 (0.17--0.28)}
+\expandafter\def\csname val@abl_tf_H10_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_H10_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_H15_appeal\endcsname{0.35}
+\expandafter\def\csname val@abl_tf_H15_appeal_ci\endcsname{0.35 (0.31--0.39)}
+\expandafter\def\csname val@abl_tf_H15_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_H15_appeal_upheld\endcsname{49}
+\expandafter\def\csname val@abl_tf_H15_lookahead_all\endcsname{0.23}
+\expandafter\def\csname val@abl_tf_H15_lookahead_all_ci\endcsname{0.23 (0.18--0.30)}
+\expandafter\def\csname val@abl_tf_H15_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_H15_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_H25_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_H25_appeal_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_H25_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_H25_appeal_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_H25_lookahead_all\endcsname{0.30}
+\expandafter\def\csname val@abl_tf_H25_lookahead_all_ci\endcsname{0.30 (0.23--0.38)}
+\expandafter\def\csname val@abl_tf_H25_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_H25_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_H5_appeal\endcsname{0.41}
+\expandafter\def\csname val@abl_tf_H5_appeal_ci\endcsname{0.41 (0.37--0.45)}
+\expandafter\def\csname val@abl_tf_H5_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_H5_appeal_upheld\endcsname{42}
+\expandafter\def\csname val@abl_tf_H5_lookahead_all\endcsname{0.24}
+\expandafter\def\csname val@abl_tf_H5_lookahead_all_ci\endcsname{0.24 (0.19--0.31)}
+\expandafter\def\csname val@abl_tf_H5_lookahead_all_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_H5_lookahead_all_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop-_appeal\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_drop-_appeal_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_drop-_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop-_appeal_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_drop-_vote\endcsname{1.00}
+\expandafter\def\csname val@abl_tf_drop-_vote_ci\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@abl_tf_drop-_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop-_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop0_appeal\endcsname{0.39}
+\expandafter\def\csname val@abl_tf_drop0_appeal_ci\endcsname{0.39 (0.35--0.44)}
+\expandafter\def\csname val@abl_tf_drop0_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop0_appeal_upheld\endcsname{46}
+\expandafter\def\csname val@abl_tf_drop0_vote\endcsname{1.71}
+\expandafter\def\csname val@abl_tf_drop0_vote_ci\endcsname{1.71 (1.64--1.79)}
+\expandafter\def\csname val@abl_tf_drop0_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop0_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop1_appeal\endcsname{0.35}
+\expandafter\def\csname val@abl_tf_drop1_appeal_ci\endcsname{0.35 (0.31--0.39)}
+\expandafter\def\csname val@abl_tf_drop1_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop1_appeal_upheld\endcsname{51}
+\expandafter\def\csname val@abl_tf_drop1_vote\endcsname{1.17}
+\expandafter\def\csname val@abl_tf_drop1_vote_ci\endcsname{1.17 (1.09--1.26)}
+\expandafter\def\csname val@abl_tf_drop1_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop1_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop2_appeal\endcsname{0.33}
+\expandafter\def\csname val@abl_tf_drop2_appeal_ci\endcsname{0.33 (0.29--0.38)}
+\expandafter\def\csname val@abl_tf_drop2_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop2_appeal_upheld\endcsname{52}
+\expandafter\def\csname val@abl_tf_drop2_vote\endcsname{1.20}
+\expandafter\def\csname val@abl_tf_drop2_vote_ci\endcsname{1.20 (1.13--1.27)}
+\expandafter\def\csname val@abl_tf_drop2_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop2_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop3_appeal\endcsname{0.32}
+\expandafter\def\csname val@abl_tf_drop3_appeal_ci\endcsname{0.32 (0.28--0.36)}
+\expandafter\def\csname val@abl_tf_drop3_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop3_appeal_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_drop3_vote\endcsname{1.36}
+\expandafter\def\csname val@abl_tf_drop3_vote_ci\endcsname{1.36 (1.26--1.47)}
+\expandafter\def\csname val@abl_tf_drop3_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop3_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop4_appeal\endcsname{0.35}
+\expandafter\def\csname val@abl_tf_drop4_appeal_ci\endcsname{0.35 (0.30--0.40)}
+\expandafter\def\csname val@abl_tf_drop4_appeal_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_drop4_appeal_upheld\endcsname{50}
+\expandafter\def\csname val@abl_tf_drop4_vote\endcsname{1.27}
+\expandafter\def\csname val@abl_tf_drop4_vote_ci\endcsname{1.27 (1.20--1.36)}
+\expandafter\def\csname val@abl_tf_drop4_vote_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_drop4_vote_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_eta0.0001\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta0.0001_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_eta0.0001_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta0.0001_upheld\endcsname{14}
+\expandafter\def\csname val@abl_tf_eta0.0003\endcsname{0.38}
+\expandafter\def\csname val@abl_tf_eta0.0003_ci\endcsname{0.38 (0.34--0.43)}
+\expandafter\def\csname val@abl_tf_eta0.0003_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta0.0003_upheld\endcsname{5}
+\expandafter\def\csname val@abl_tf_eta0\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta0_ci\endcsname{0.36 (0.31--0.40)}
+\expandafter\def\csname val@abl_tf_eta0_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta0_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_eta1e-05\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta1e-05_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_eta1e-05_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta1e-05_upheld\endcsname{47}
+\expandafter\def\csname val@abl_tf_eta1e-06\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta1e-06_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_eta1e-06_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta1e-06_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_eta3e-05\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta3e-05_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_eta3e-05_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta3e-05_upheld\endcsname{33}
+\expandafter\def\csname val@abl_tf_eta3e-06\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_eta3e-06_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_eta3e-06_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_eta3e-06_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_kappa-0.2363\endcsname{0.37}
+\expandafter\def\csname val@abl_tf_kappa-0.2363_ci\endcsname{0.37 (0.33--0.41)}
+\expandafter\def\csname val@abl_tf_kappa-0.2363_heard\endcsname{88}
+\expandafter\def\csname val@abl_tf_kappa-0.2363_upheld\endcsname{42}
+\expandafter\def\csname val@abl_tf_kappa-1e+09\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_kappa-1e+09_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_kappa-1e+09_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_kappa-1e+09_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_kappa0.06922\endcsname{0.37}
+\expandafter\def\csname val@abl_tf_kappa0.06922_ci\endcsname{0.37 (0.33--0.41)}
+\expandafter\def\csname val@abl_tf_kappa0.06922_heard\endcsname{68}
+\expandafter\def\csname val@abl_tf_kappa0.06922_upheld\endcsname{34}
+\expandafter\def\csname val@abl_tf_kappa0.4669\endcsname{0.37}
+\expandafter\def\csname val@abl_tf_kappa0.4669_ci\endcsname{0.37 (0.33--0.41)}
+\expandafter\def\csname val@abl_tf_kappa0.4669_heard\endcsname{37}
+\expandafter\def\csname val@abl_tf_kappa0.4669_upheld\endcsname{21}
+\expandafter\def\csname val@abl_tf_kappa1e+09\endcsname{1.00}
+\expandafter\def\csname val@abl_tf_kappa1e+09_ci\endcsname{1.00 (1.00--1.00)}
+\expandafter\def\csname val@abl_tf_kappa1e+09_heard\endcsname{0}
+\expandafter\def\csname val@abl_tf_kappa1e+09_upheld\endcsname{0}
+\expandafter\def\csname val@abl_tf_kappa20.53\endcsname{0.41}
+\expandafter\def\csname val@abl_tf_kappa20.53_ci\endcsname{0.41 (0.37--0.46)}
+\expandafter\def\csname val@abl_tf_kappa20.53_heard\endcsname{7}
+\expandafter\def\csname val@abl_tf_kappa20.53_upheld\endcsname{5}
+\expandafter\def\csname val@abl_tf_kappa6.844\endcsname{0.38}
+\expandafter\def\csname val@abl_tf_kappa6.844_ci\endcsname{0.38 (0.34--0.43)}
+\expandafter\def\csname val@abl_tf_kappa6.844_heard\endcsname{10}
+\expandafter\def\csname val@abl_tf_kappa6.844_upheld\endcsname{7}
+\expandafter\def\csname val@abl_tf_precedent\endcsname{0.45}
+\expandafter\def\csname val@abl_tf_precedent_ci\endcsname{0.45 (0.39--0.51)}
+\expandafter\def\csname val@abl_tf_precedent_heard\endcsname{76}
+\expandafter\def\csname val@abl_tf_precedent_upheld\endcsname{44}
+\expandafter\def\csname val@abl_tf_trigalways_chfarthest\endcsname{0.29}
+\expandafter\def\csname val@abl_tf_trigalways_chfarthest_ci\endcsname{0.29 (0.23--0.38)}
+\expandafter\def\csname val@abl_tf_trigalways_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigalways_chfarthest_upheld\endcsname{28}
+\expandafter\def\csname val@abl_tf_trigalways_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_trigalways_chpred_ci\endcsname{0.36 (0.31--0.40)}
+\expandafter\def\csname val@abl_tf_trigalways_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigalways_chpred_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_trigalways_chrandom\endcsname{0.63}
+\expandafter\def\csname val@abl_tf_trigalways_chrandom_ci\endcsname{0.63 (0.58--0.69)}
+\expandafter\def\csname val@abl_tf_trigalways_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigalways_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_tf_trigalways_chrunnerup\endcsname{0.89}
+\expandafter\def\csname val@abl_tf_trigalways_chrunnerup_ci\endcsname{0.89 (0.88--0.91)}
+\expandafter\def\csname val@abl_tf_trigalways_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigalways_chrunnerup_upheld\endcsname{52}
+\expandafter\def\csname val@abl_tf_trigpred_chfarthest\endcsname{0.29}
+\expandafter\def\csname val@abl_tf_trigpred_chfarthest_ci\endcsname{0.29 (0.23--0.38)}
+\expandafter\def\csname val@abl_tf_trigpred_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigpred_chfarthest_upheld\endcsname{28}
+\expandafter\def\csname val@abl_tf_trigpred_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_trigpred_chpred_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_trigpred_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigpred_chpred_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_trigpred_chrandom\endcsname{0.63}
+\expandafter\def\csname val@abl_tf_trigpred_chrandom_ci\endcsname{0.63 (0.58--0.69)}
+\expandafter\def\csname val@abl_tf_trigpred_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigpred_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_tf_trigpred_chrunnerup\endcsname{0.89}
+\expandafter\def\csname val@abl_tf_trigpred_chrunnerup_ci\endcsname{0.89 (0.88--0.91)}
+\expandafter\def\csname val@abl_tf_trigpred_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigpred_chrunnerup_upheld\endcsname{52}
+\expandafter\def\csname val@abl_tf_trigrandom_chfarthest\endcsname{0.29}
+\expandafter\def\csname val@abl_tf_trigrandom_chfarthest_ci\endcsname{0.29 (0.23--0.37)}
+\expandafter\def\csname val@abl_tf_trigrandom_chfarthest_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigrandom_chfarthest_upheld\endcsname{28}
+\expandafter\def\csname val@abl_tf_trigrandom_chpred\endcsname{0.36}
+\expandafter\def\csname val@abl_tf_trigrandom_chpred_ci\endcsname{0.36 (0.32--0.40)}
+\expandafter\def\csname val@abl_tf_trigrandom_chpred_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigrandom_chpred_upheld\endcsname{48}
+\expandafter\def\csname val@abl_tf_trigrandom_chrandom\endcsname{0.64}
+\expandafter\def\csname val@abl_tf_trigrandom_chrandom_ci\endcsname{0.64 (0.58--0.69)}
+\expandafter\def\csname val@abl_tf_trigrandom_chrandom_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigrandom_chrandom_upheld\endcsname{46}
+\expandafter\def\csname val@abl_tf_trigrandom_chrunnerup\endcsname{0.89}
+\expandafter\def\csname val@abl_tf_trigrandom_chrunnerup_ci\endcsname{0.89 (0.88--0.91)}
+\expandafter\def\csname val@abl_tf_trigrandom_chrunnerup_heard\endcsname{100}
+\expandafter\def\csname val@abl_tf_trigrandom_chrunnerup_upheld\endcsname{52}
+\expandafter\def\csname val@pair_A_fav\endcsname{27}
+\expandafter\def\csname val@pair_A_upheld\endcsname{87}
+\expandafter\def\csname val@pair_A_fold\endcsname{4.3}
+\expandafter\def\csname val@pair_A_fold_runnerup\endcsname{1.1}
+\expandafter\def\csname val@pair_B_fav\endcsname{3}
+\expandafter\def\csname val@pair_B_upheld\endcsname{54}
+\expandafter\def\csname val@pair_B_fold\endcsname{1.0}
+\expandafter\def\csname val@pair_B_fold_runnerup\endcsname{0.7}
+\expandafter\def\csname val@rot_gap\endcsname{7}
+\expandafter\def\csname val@drop_appeal_max\endcsname{12}
+\expandafter\def\csname val@drop_vote_max\endcsname{71}
+\expandafter\def\csname val@env_viol\endcsname{0}
+\expandafter\def\csname val@env_n_k\endcsname{600}
+\expandafter\def\csname val@env_backup_min\endcsname{10}
+\expandafter\def\csname val@env_backup_max\endcsname{50}
+\expandafter\def\csname val@env_qmax\endcsname{2.99}
+\expandafter\def\csname val@env_vmax\endcsname{19.4}
+\expandafter\def\csname val@upheld_appeal_typical\endcsname{48}
+\expandafter\def\csname val@tbackup_solo2_typical\endcsname{0.0}
+\expandafter\def\csname val@tabst_solo2_typical\endcsname{0.0}
+\expandafter\def\csname val@upheld_appeal_envelope\endcsname{50}
+\expandafter\def\csname val@tbackup_solo2_envelope\endcsname{0.0}
+\expandafter\def\csname val@tabst_solo2_envelope\endcsname{0.0}
+\expandafter\def\csname val@upheld_appeal_typical_faults\endcsname{50}
+\expandafter\def\csname val@tbackup_solo2_typical_faults\endcsname{5.2}
+\expandafter\def\csname val@tabst_solo2_typical_faults\endcsname{5.2}
+\expandafter\def\csname val@upheld_appeal_envelope_faults\endcsname{51}
+\expandafter\def\csname val@tbackup_solo2_envelope_faults\endcsname{6.7}
+\expandafter\def\csname val@tabst_solo2_envelope_faults\endcsname{6.7}
+\expandafter\def\csname val@w_hinf_share\endcsname{57--72}
+\expandafter\def\csname val@republic_vs_dictator\endcsname{0.98}
+\expandafter\def\csname val@pl_vote_fitk\endcsname{16}
+\expandafter\def\csname val@pl_vote_fitci\endcsname{13--16}
+\expandafter\def\csname val@pl_vote_majfit\endcsname{16}
+\expandafter\def\csname val@pl_dictator_fitk\endcsname{14}
+\expandafter\def\csname val@pl_dictator_fitci\endcsname{10--16}
+\expandafter\def\csname val@pl_dictator_majfit\endcsname{14}
+\expandafter\def\csname val@pl_switch_matched_fitk\endcsname{13}
+\expandafter\def\csname val@pl_switch_matched_fitci\endcsname{9--15}
+\expandafter\def\csname val@pl_switch_matched_majfit\endcsname{9}
+\expandafter\def\csname val@sens_appeal_vs_solo_nobc\endcsname{0.98 (0.95--1.02)}
+\expandafter\def\csname val@sensr_appeal_vs_solo_nobc\endcsname{0.98}
+\expandafter\def\csname val@sens_appeal_vs_solo_bc\endcsname{0.77 (0.74--0.79)}
+\expandafter\def\csname val@sensr_appeal_vs_solo_bc\endcsname{0.77}
+\expandafter\def\csname val@sens_republic_appeal_vs_solo_nobc\endcsname{0.81 (0.79--0.83)}
+\expandafter\def\csname val@sensr_republic_appeal_vs_solo_nobc\endcsname{0.81}
+\expandafter\def\csname val@sens_vote_vs_solo_nobc\endcsname{2.01 (1.87--2.16)}
+\expandafter\def\csname val@sensr_vote_vs_solo_nobc\endcsname{2.01}
+\expandafter\def\csname val@sens_switch_vs_solo_nobc\endcsname{1.07 (1.04--1.11)}
+\expandafter\def\csname val@sensr_switch_vs_solo_nobc\endcsname{1.07}
+\expandafter\def\csname val@sens_solo_nobc_vs_bc_faults\endcsname{0.61 (0.58--0.64)}
+\expandafter\def\csname val@sensr_solo_nobc_vs_bc_faults\endcsname{0.61}
+\expandafter\def\csname val@sens_appeal_vs_solo_nobc_faults\endcsname{1.16 (1.09--1.23)}
+\expandafter\def\csname val@sensr_appeal_vs_solo_nobc_faults\endcsname{1.16}
+\expandafter\def\csname val@sens_appeal_vs_solo_nobc_nofaults\endcsname{0.83 (0.82--0.84)}
+\expandafter\def\csname val@sensr_appeal_vs_solo_nobc_nofaults\endcsname{0.83}
+\expandafter\def\csname val@sens_appeal_vs_faultfree\endcsname{2.02 (1.87--2.18)}
+\expandafter\def\csname val@sensr_appeal_vs_faultfree\endcsname{2.02}
+\expandafter\def\csname val@sens_republic_appeal_vs_faultfree\endcsname{1.47 (1.40--1.55)}
+\expandafter\def\csname val@sensr_republic_appeal_vs_faultfree\endcsname{1.47}
+\expandafter\def\csname val@sens_vote_vs_faultfree\endcsname{5.72 (5.03--6.51)}
+\expandafter\def\csname val@sensr_vote_vs_faultfree\endcsname{5.72}
+\expandafter\def\csname val@sens_solo_nobc_vs_faultfree\endcsname{1.74 (1.68--1.79)}
+\expandafter\def\csname val@sensr_solo_nobc_vs_faultfree\endcsname{1.74}
+\expandafter\def\csname val@sens_best_seat\endcsname{\Hinf}
+\expandafter\def\csname val@sens_ff_seat\endcsname{disturbance observer}
+\expandafter\def\csname val@dob_vs_appeal_typical\endcsname{0.92}
+\expandafter\def\csname val@dob_vs_appeal_envelope\endcsname{0.97}
+\expandafter\def\csname val@rej_total\endcsname{0}
+\expandafter\def\csname val@r_vote_runnerup\endcsname{0.88}
+\expandafter\def\csname val@r_vote_random\endcsname{0.76}
+\expandafter\def\csname val@fold_minimax_inv\endcsname{13}
+\expandafter\def\csname val@stress_viol_total\endcsname{722}
+\expandafter\def\csname val@stress_viol_inmodel\endcsname{0}
+\makeatother

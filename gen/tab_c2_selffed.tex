@@ -1,0 +1,19 @@
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Second study, post hoc sensitivity analysis: each original controller as a truly standalone controller (no back-calculation; memory driven by its own command, so that an output fault acts as an unknown disturbance), on the same 400 locked episodes per cell. Geometric-mean normalised squared tracking error ($\times10^{-6}$); the lowest standalone value in each row is in bold. Last column: error of the weighted audit with evidence test (R2) relative to that best standalone controller, chosen in hindsight for the cell (95\% interval).}
+\label{tab:c2selffed}
+\begin{tabular}{llrrrrrrc}\toprule
+Plant & Faults & \Hinf & Sliding & Tube & Adaptive & Dist. & R2 & R2 / best standalone \\
+ & & & mode & MPC & & observer & & \\\midrule
+Rigid servo & none & 1.09 & 3.69 & 1.15 & 3.74 & \textbf{0.82} & 0.83 & 1.01 (1.00--1.02) \\
+ & seat & 1.32 & 4.69 & 1.70 & 5.26 & \textbf{0.94} & 1.04 & 1.11 (1.08--1.14) \\
+ & seat + velocity, beyond bound & \textbf{3.64} & 9.04 & 117.53 & 23.00 & 24.92 & 4.71 & 1.29 (1.23--1.37) \\
+ & seat + velocity, inside bound & \textbf{1.61} & 5.61 & 6.19 & 7.27 & 3.02 & 2.78 & 1.73 (1.65--1.80) \\
+ & seat + encoder offset & 3.41 & 7.01 & 3.83 & 7.64 & \textbf{2.77} & 3.14 & 1.13 (1.11--1.15) \\
+\addlinespace[3pt]
+Two-mass drive & none & 1.67 & 0.93 & 0.48 & 1.61 & \textbf{0.38} & 0.37 & 0.96 (0.95--0.97) \\
+ & seat & 1.77 & 1.49 & 0.64 & 2.57 & \textbf{0.53} & 0.58 & 1.10 (1.05--1.15) \\
+ & seat + velocity, beyond bound & 6.35 & \textbf{4.49} & 88.41 & 21.31 & 27.96 & 3.21 & 0.72 (0.69--0.74) \\
+ & seat + velocity, inside bound & 2.58 & \textbf{1.76} & 4.15 & 4.07 & 2.34 & 2.11 & 1.20 (1.13--1.26) \\
+ & seat + encoder offset & 5.04 & 3.65 & 2.33 & 4.67 & \textbf{2.25} & 2.53 & 1.13 (1.10--1.15) \\
+\addlinespace[3pt]
+\bottomrule\end{tabular}\end{table}

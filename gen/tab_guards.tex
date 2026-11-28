@@ -1,0 +1,30 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Guards and costs on the locked test (student bank, all conditions and replicates). Limit: samples outside the travel or velocity limits. Unsound: samples in which the true state or load lay outside the information set. Reset: estimator resets. Variation: mean $|u_k-u_{k-1}|$ in N\,m. Effort: RMS torque relative to the equal vote. Backup: share of samples in which the certified backup acted (\%).}\label{tab:guards}
+\begin{tabular}{@{}lrrrrrrrrrl@{}}\toprule
+Rule & Limit & Unsound & Reset & Variation & Effort & Backup & Audits & Heard (\%) & Upheld (\%) & Guards\\\midrule
+Fixed-weight vote + appeal & 0 & 0 & 0 & 0.022 & 1.00 & 0.000 & 2.00 & 100 & 63 & yes\\
+Context-weighted vote + appeal & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 49 & yes\\
+Equal vote + minority appeal & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 50 & yes\\
+Appeal at every sample & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 50 & yes\\
+Appeal, no burden of proof & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 50 & yes\\
+Audited rotation (matched) & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 32 & yes\\
+Audited rotation, every sample & 0 & 0 & 0 & 0.024 & 1.00 & 0.000 & 2.00 & 100 & 32 & yes\\
+Learned selector & 0 & 0 & 0 & 0.025 & 1.01 & 0.000 & 0.00 & 0 & 0 & yes\\
+All-candidate audit (5 evaluations) & 0 & 0 & 0 & 0.026 & 1.00 & 0.000 & 5.00 & 0 & 0 & yes\\
+Fixed-weight vote & 0 & 0 & 0 & 0.021 & 1.01 & 0.000 & 0.00 & 0 & 0 & yes\\
+Solo H$_\infty$ & 0 & 0 & 0 & 0.027 & 1.01 & 0.000 & 0.00 & 0 & 0 & yes\\
+Context-weighted vote & 0 & 0 & 0 & 0.021 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Verified mixture & 0 & 0 & 0 & 0.016 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Random review (matched) & 0 & 0 & 0 & 0.026 & 1.01 & 0.000 & 2.00 & 100 & 46 & yes\\
+Runner-up-only review & 0 & 0 & 0 & 0.021 & 1.00 & 0.000 & 2.00 & 100 & 51 & yes\\
+Median (mid-value select) & 0 & 0 & 0 & 0.020 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Equal vote & 0 & 0 & 0 & 0.020 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Trimmed mean & 0 & 0 & 0 & 0.018 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Solo disturbance observer & 0 & 0 & 0 & 0.025 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Mean & 0 & 0 & 0 & 0.015 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Solo tube MPC & 0 & 0 & 0 & 0.025 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Solo adaptive & 0 & 0 & 0 & 0.011 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Solo sliding mode & 0 & 0 & 0 & 0.020 & 1.00 & 0.000 & 0.00 & 0 & 0 & yes\\
+Plurality & 0 & 0 & 0 & 0.015 & 1.01 & 0.000 & 0.00 & 0 & 0 & yes\\
+Audit model as controller & 0 & 0 & 0 & 0.134 & 1.06 & 0.000 & 41.00 & 0 & 0 & no\\\bottomrule
+\end{tabular}\end{table}

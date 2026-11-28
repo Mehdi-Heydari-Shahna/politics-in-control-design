@@ -1,0 +1,3 @@
+typical {'points': 9856, 'four_one': 73, 'usable': 73, 'dissenter_right': 6, 'by_seat': [67, 6, 0, 0, 0], 'right_by_seat': [5, 1, 0, 0, 0]}
+envelope {'points': 9856, 'four_one': 77, 'usable': 77, 'dissenter_right': 12, 'by_seat': [73, 4, 0, 0, 0], 'right_by_seat': [12, 0, 0, 0, 0]}
+typical_faults {'points': 9856, 'four_one': 452, 'usable': 452, 'dissenter_right': 7, 'by_seat': [146, 101, 58, 92, 55], 'right_by_seat': [3, 3, 0, 1, 0]}

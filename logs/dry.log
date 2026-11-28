@@ -1,0 +1,100 @@
+test 200 jobs
+0 dry_test_typical_s0_student_solo0 3
+25 dry_test_typical_s0_teacher_solo0 101
+50 dry_test_envelope_s0_student_solo0 209
+75 dry_test_envelope_s0_teacher_solo0 280
+100 dry_test_typical_faults_s0_student_solo0 392
+125 dry_test_typical_faults_s0_teacher_solo0 462
+150 dry_test_envelope_faults_s0_student_solo0 568
+175 dry_test_envelope_faults_s0_teacher_solo0 641
+done 759
+ablate 94 jobs
+0 dry_abl_tf_eta0 4
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "sim/experiments.py", line 107, in job
+    S = Sim(sc, b, rule, seed=seed, delay=extra.get('delay', 0), audit=aud).run().summary()
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "sim/sim.py", line 436, in run
+    d = self.step(rec=rec)
+  File "sim/sim.py", line 387, in step
+    d = decide(self.rule, ctx)
+  File "sim/sim.py", line 276, in decide
+    J = c["J_all"]()
+  File "sim/sim.py", line 370, in J_all
+    cache["J"] = self.audit.cost(est, cmd_q * p.U_RES, o["r"], o["rv"], o["ra_pre"][:, :self.audit.H])
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sim/core.py", line 482, in cost
+    pR = np.einsum("mia,bi->bma", self.G, ra_prev)                    # (B,M,2)
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (6,50,2)->(6,2,50) (20,26)->(20,newaxis,newaxis,26) 
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "sim/experiments.py", line 211, in <module>
+    for i, tag in enumerate(pool.imap_unordered(job, J)):
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (6,50,2)->(6,2,50) (20,26)->(20,newaxis,newaxis,26) 
+stress 120 jobs
+0 dry_stress_noise_x2_s0_dictator 2
+25 dry_stress_glitch_out_s0_selector 71
+50 dry_stress_delay1_s0_dictator 147
+75 dry_stress_stale_seat_s0_selector 240
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "sim/experiments.py", line 83, in job
+    W = load_bank(RES + f'students_seed{tseed}.npz'); G = load_gov(tseed)
+                                                          ~~~~~~~~^^^^^^^
+  File "sim/gov.py", line 174, in load_gov
+    z = np.load(RES + f'gov_nets_seed{s}.npz'); G = json.load(open(RES + f'gov_seed{s}.json'))
+                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/gov_seed0.json'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "sim/experiments.py", line 211, in <module>
+    for i, tag in enumerate(pool.imap_unordered(job, J)):
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+FileNotFoundError: [Errno 2] No such file or directory: 'results/gov_seed0.json'
+heldout 100 jobs
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "sim/experiments.py", line 83, in job
+    W = load_bank(RES + f'students_seed{tseed}.npz'); G = load_gov(tseed)
+                                                          ~~~~~~~~^^^^^^^
+  File "sim/gov.py", line 174, in load_gov
+    z = np.load(RES + f'gov_nets_seed{s}.npz'); G = json.load(open(RES + f'gov_seed{s}.json'))
+                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/gov_seed0.json'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "sim/experiments.py", line 211, in <module>
+    for i, tag in enumerate(pool.imap_unordered(job, J)):
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+FileNotFoundError: [Errno 2] No such file or directory: 'results/gov_seed0.json'

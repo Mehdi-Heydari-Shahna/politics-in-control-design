@@ -1,0 +1,10 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Teacher tuning under equal budgets (33 configurations per seat, development seed 101). Error: geometric-mean endpoint as sole ruler; the last column counts configurations that met the command-variation guard.}\label{tab:teach}
+\begin{tabular}{@{}lp{7.2cm}llll@{}}\toprule
+Seat & Selected parameters (SI units) & Default error & Selected error & Variation & Passed\\\midrule
+\Hinf & $c_w$=4.14e+03, $c_q$=26, $c_v$=0.221, $w_d$=1.3, $\sigma_q$=0.00112, $\sigma_v$=0.151 & $7.1\times10^{-5}$ & $1.1\times10^{-6}$ & 0.026 & 12/33\\
+Sliding mode & $\lambda$=105, $k$=0.76, $\Phi$=5.59 & $5.0\times10^{-6}$ & $3.9\times10^{-6}$ & 0.020 & 14/33\\
+Tube MPC & $\omega_1$=72.7, $\omega_2$=163, $q_v$=0.000147, $R$=0.00151, $\bar d$=0.383, $g_{\mathrm{obs}}$=221 & $2.8\times10^{-5}$ & $1.2\times10^{-6}$ & 0.025 & 12/33\\
+Adaptive & $\lambda$=90.8, $K_D$=0.155, $\Gamma_J$=9.77e-07, $\Gamma_b$=2.18e-06, $\Gamma_\tau$=25.5 & $1.0\times10^{-4}$ & $4.0\times10^{-6}$ & 0.011 & 17/33\\
+Disturbance observer & $\omega_n$=105, $\zeta$=0.762, $g$=276 & $1.8\times10^{-5}$ & $8.4\times10^{-7}$ & 0.025 & 29/33\\\bottomrule
+\end{tabular}\end{table}

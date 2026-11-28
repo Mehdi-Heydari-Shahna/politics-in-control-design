@@ -1,0 +1,2 @@
+# Keep every file byte for byte: the hash manifests in plan/ refer to the exact bytes, so no line-ending conversion.
+* -text

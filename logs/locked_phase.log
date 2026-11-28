@@ -1,0 +1,17 @@
+phase 360 jobs
+0 phase_servo_r0_d0_s0_dictator 2
+25 phase_servo_r0_d2_s0_appeal 52
+50 phase_servo_r0_d4_s0_lookahead_all 98
+75 phase_servo_r1_d1_s0_switch_matched 145
+100 phase_servo_r1_d3_s0_lookahead_all 191
+125 phase_servo_r2_d0_s0_switch_matched 239
+150 phase_servo_r2_d3_s0_dictator 286
+175 phase_servo_r2_d5_s0_appeal 337
+200 phase_servo_r3_d2_s0_dictator 386
+225 phase_servo_r3_d4_s0_appeal 434
+250 phase_servo_r4_d0_s0_lookahead_all 483
+275 phase_servo_r4_d3_s0_appeal 533
+300 phase_servo_r4_d5_s0_lookahead_all 579
+325 phase_servo_r5_d2_s0_appeal 628
+350 phase_servo_r5_d4_s0_lookahead_all 676
+done 694

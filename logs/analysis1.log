@@ -1,0 +1,52 @@
+phase maps missing: [Errno 2] No such file or directory: 'results/runs/phase_servo_r0_d0_s0_solo0.npz'
+heldout missing: [Errno 2] No such file or directory: 'results/runs/heldout_link_s1_student_solo0.npz'
+stress missing: [Errno 2] No such file or directory: 'results/runs/stress_noise_x2_s0_solo0.npz'
+ablations missing: 'abl_tf_drop-_vote'
+pooled geometric-mean endpoint (student bank):
+  Fixed-weight vote + appeal             7.221e-07  3.86e-07 9.71e-07 5.88e-07 1.23e-06  tv 0.022 ne 2.00 guard True
+  Context-weighted vote + appeal         7.320e-07  3.85e-07 9.64e-07 6.13e-07 1.26e-06  tv 0.024 ne 2.00 guard True
+  Equal vote + minority appeal           8.633e-07  4.16e-07 1.01e-06 8.29e-07 1.59e-06  tv 0.024 ne 2.00 guard True
+  Appeal at every sample                 8.633e-07  4.16e-07 1.01e-06 8.29e-07 1.59e-06  tv 0.024 ne 2.00 guard True
+  Appeal, no burden of proof             8.633e-07  4.16e-07 1.01e-06 8.29e-07 1.59e-06  tv 0.024 ne 2.00 guard True
+  Audited rotation (matched)             9.209e-07  5.49e-07 1.15e-06 8.09e-07 1.41e-06  tv 0.024 ne 2.00 guard True
+  Audited rotation, every sample         9.209e-07  5.49e-07 1.15e-06 8.09e-07 1.41e-06  tv 0.024 ne 2.00 guard True
+  Learned selector                       9.225e-07  3.96e-07 1.16e-06 8.39e-07 1.88e-06  tv 0.025 ne 0.00 guard True
+  All-candidate audit (5 evaluations)    9.470e-07  6.09e-07 1.20e-06 8.21e-07 1.34e-06  tv 0.026 ne 5.00 guard True
+  Fixed-weight vote                      1.088e-06  4.67e-07 1.31e-06 1.06e-06 2.17e-06  tv 0.021 ne 0.00 guard True
+  Solo H-infinity                        1.112e-06  4.66e-07 1.28e-06 1.16e-06 2.20e-06  tv 0.027 ne 0.00 guard True
+  Context-weighted vote                  1.179e-06  4.36e-07 1.24e-06 1.34e-06 2.64e-06  tv 0.021 ne 0.00 guard True
+  Verified mixture                       1.195e-06  4.38e-07 1.31e-06 1.38e-06 2.58e-06  tv 0.016 ne 0.00 guard True
+  Random review (matched)                1.339e-06  5.64e-07 1.43e-06 1.50e-06 2.66e-06  tv 0.026 ne 2.00 guard True
+  Runner-up-only review                  1.542e-06  5.29e-07 1.42e-06 2.01e-06 3.74e-06  tv 0.021 ne 2.00 guard True
+  Median (mid-value select)              1.697e-06  5.66e-07 1.65e-06 2.13e-06 4.15e-06  tv 0.020 ne 0.00 guard True
+  Equal vote                             1.759e-06  5.75e-07 1.67e-06 2.27e-06 4.39e-06  tv 0.020 ne 0.00 guard True
+  Trimmed mean                           1.801e-06  6.49e-07 1.98e-06 2.00e-06 4.10e-06  tv 0.018 ne 0.00 guard True
+  Solo disturbance observer              1.858e-06  3.82e-07 9.79e-07 4.48e-06 7.12e-06  tv 0.025 ne 0.00 guard True
+  Mean                                   1.866e-06  6.65e-07 2.05e-06 2.16e-06 4.12e-06  tv 0.015 ne 0.00 guard True
+  Solo tube MPC                          2.495e-06  5.27e-07 1.42e-06 5.44e-06 9.52e-06  tv 0.025 ne 0.00 guard True
+  Solo adaptive                          3.647e-06  1.35e-06 4.33e-06 3.86e-06 7.83e-06  tv 0.011 ne 0.00 guard True
+  Solo sliding mode                      3.893e-06  1.29e-06 4.46e-06 4.52e-06 8.83e-06  tv 0.020 ne 0.00 guard True
+  Plurality                              4.414e-06  1.46e-06 4.94e-06 4.98e-06 1.05e-05  tv 0.015 ne 0.00 guard True
+  Audit model as controller              1.084e-05  1.16e-05 1.15e-05 1.13e-05 9.13e-06  tv 0.134 ne 41.00 guard False
+H1 holds: False | best rival: republic_appeal
+  appeal vs Best single seat (validation)        ratio 0.777 [0.752, 0.800]  per-seed [0.76 0.78 0.79]  teacher 0.77
+  appeal vs Equal vote                           ratio 0.491 [0.471, 0.510]  per-seed [0.48 0.49 0.5 ]  teacher 0.49
+  appeal vs Median (mid-value select)            ratio 0.509 [0.490, 0.528]  per-seed [0.49 0.51 0.52]  teacher 0.51
+  appeal vs Mean                                 ratio 0.463 [0.453, 0.473]  per-seed [0.45 0.46 0.47]  teacher 0.46
+  appeal vs Trimmed mean                         ratio 0.479 [0.466, 0.493]  per-seed [0.47 0.48 0.49]  teacher 0.48
+  appeal vs Plurality                            ratio 0.196 [0.189, 0.202]  per-seed [0.19 0.19 0.2 ]  teacher 0.20
+  appeal vs Fixed-weight vote                    ratio 0.793 [0.782, 0.805]  per-seed [0.75 0.82 0.82]  teacher 0.77
+  appeal vs Context-weighted vote                ratio 0.732 [0.708, 0.756]  per-seed [0.71 0.77 0.72]  teacher 0.73
+  appeal vs Learned selector                     ratio 0.936 [0.914, 0.959]  per-seed [0.91 0.96 0.94]  teacher 0.92
+  appeal vs Verified mixture                     ratio 0.722 [0.704, 0.741]  per-seed [0.71 0.73 0.73]  teacher 0.72
+  appeal vs Fixed-weight vote + appeal           ratio 1.196 [1.175, 1.218]  per-seed [1.21 1.15 1.22]  teacher 1.21
+  appeal vs Context-weighted vote + appeal       ratio 1.179 [1.162, 1.197]  per-seed [1.16 1.18 1.2 ]  teacher 1.16
+  appeal vs Audited rotation (matched)           ratio 0.937 [0.906, 0.969]  per-seed [0.92 0.93 0.96]  teacher 0.92
+  appeal vs Random review (matched)              ratio 0.645 [0.634, 0.656]  per-seed [0.63 0.64 0.66]  teacher 0.64
+  appeal vs Runner-up-only review                ratio 0.560 [0.539, 0.581]  per-seed [0.55 0.56 0.57]  teacher 0.55
+  appeal vs Appeal, no burden of proof           ratio 1.000 [1.000, 1.000]  per-seed [1. 1. 1.]  teacher 1.00
+  appeal vs Appeal at every sample               ratio 1.000 [1.000, 1.000]  per-seed [1. 1. 1.]  teacher 1.00
+  appeal vs Audited rotation, every sample       ratio 0.937 [0.907, 0.970]  per-seed [0.92 0.93 0.96]  teacher 0.92
+  appeal vs All-candidate audit (5 evaluations)  ratio 0.912 [0.873, 0.952]  per-seed [0.9  0.91 0.93]  teacher 0.88
+  appeal vs Audit model as controller            ratio 0.080 [0.072, 0.088]  per-seed [0.08 0.08 0.08]  teacher 0.08
+H2: {'switch_matched': (0.0, True, False), 'random_review': (0.0, True, False), 'runnerup_review': (0.0, True, False), 'eta0': (0.3256, False, True)}

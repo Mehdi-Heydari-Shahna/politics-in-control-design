@@ -1,0 +1,40 @@
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Second study, two-mass drive: geometric-mean normalised squared tracking error ($\times10^{-6}$) of every rule in every cell, original controllers, 400 locked episodes per cell. The lowest value in each column is in bold. The pre-specified comparators of this plant are marked $\dagger$.}
+\label{tab:c2rulesflex}
+\begin{tabular}{lrrrrr}\toprule
+Rule & No faults & Seat & + velocity, & + velocity, & + encoder \\
+ & & & beyond bound & inside bound & offset \\\midrule
+Weighted audit + evidence test (R2) & 0.37 & 0.58 & 3.21 & 2.11 & 2.53 \\
+Weighted audit (R1, frozen) & 0.37 & 0.58 & 19.19 & 2.11 & 2.39 \\
+\addlinespace[2pt]
+\Hinf standalone, no back-calculation & 1.67 & 1.72 & 6.29 & 2.53 & 4.98 \\
+Sliding mode standalone, no back-calculation$^\dagger$ & 0.93 & 1.49 & 4.49 & 1.76 & 3.65 \\
+Tube MPC standalone, no back-calculation & 0.48 & 14.12 & 363.45 & 35.63 & 25.43 \\
+Adaptive standalone, no back-calculation & 1.61 & 2.57 & 21.31 & 4.07 & 4.67 \\
+Dist. observer standalone, no back-calculation & 0.38 & 5.06 & 40.51 & 9.20 & 8.64 \\
+\Hinf{} standalone, with back-calculation & 1.67 & 2.56 & 7.31 & 3.55 & 5.96 \\
+Residual supervisor$^\dagger$ & 0.50 & 0.51 & 3.94 & 1.23 & 2.41 \\
+\addlinespace[2pt]
+Fixed incumbent \Hinf + audit + evidence test$^\dagger$ & 0.40 & 0.62 & 4.20 & 1.61 & 2.65 \\
+Fixed incumbent Sliding mode + audit + evidence test & 0.43 & 0.78 & 4.57 & 2.49 & 2.97 \\
+Fixed incumbent Tube MPC + audit + evidence test & 0.42 & 0.98 & 56.17 & 4.37 & 3.08 \\
+Fixed incumbent Adaptive + audit + evidence test & 0.49 & 0.85 & 19.55 & 2.78 & 2.94 \\
+Fixed incumbent Dist. observer + audit + evidence test & 0.39 & 0.92 & 31.77 & 3.31 & 3.18 \\
+Fixed incumbent \Hinf + audit & 0.40 & 0.62 & 15.79 & 1.61 & 2.46 \\
+\addlinespace[2pt]
+Equal vote & 0.54 & 2.21 & 21.68 & 4.21 & 4.79 \\
+Fixed-weight vote & 0.50 & 1.17 & 3.80 & 1.46 & 3.30 \\
+Equal vote + appeal & 0.40 & 0.80 & 36.47 & 2.84 & 2.66 \\
+Equal vote + appeal + evidence test & 0.40 & 0.80 & 18.89 & 2.84 & 2.82 \\
+Audited rotation & 0.49 & 0.80 & 44.63 & 3.56 & 2.72 \\
+All-candidate audit & 0.55 & 0.81 & 45.03 & 3.55 & 2.67 \\
+\addlinespace[2pt]
+R2, retuned weights & 0.39 & 0.62 & 3.74 & 1.60 & 2.62 \\
+R2, tolerance 0.15 rad/s & 0.39 & 0.62 & \textbf{3.20} & \textbf{1.01} & 2.59 \\
+R2, tolerance 0.08 rad/s & 0.39 & 0.63 & 3.21 & 1.01 & 2.63 \\
+R2, components of replicate 1 & 0.40 & 0.62 & 3.85 & 1.51 & 2.65 \\
+R2, components of replicate 2 & \textbf{0.37} & 0.63 & 5.15 & 1.94 & 2.67 \\
+\addlinespace[2pt]
+Disqualification + R2 (exploratory) & 0.37 & \textbf{0.37} & 3.73 & 2.31 & \textbf{2.22} \\
+Disqualification + fixed-weight vote (exploratory) & 0.50 & 0.52 & 3.94 & 1.25 & 2.41 \\
+\bottomrule\end{tabular}\end{table}

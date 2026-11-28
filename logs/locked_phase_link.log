@@ -1,0 +1,9 @@
+phase_link 160 jobs
+0 phase_link_r0_d0_s0_dictator 3
+25 phase_link_r0_d2_s0_appeal 50
+50 phase_link_r1_d0_s0_lookahead_all 98
+75 phase_link_r1_d3_s0_switch_matched 145
+100 phase_link_r2_d1_s0_lookahead_all 191
+125 phase_link_r3_d0_s0_appeal 241
+150 phase_link_r3_d2_s0_lookahead_all 288
+done 308

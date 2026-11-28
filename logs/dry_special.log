@@ -1,0 +1,28 @@
+A cmd at t* [0.632 0.65  0.653 0.655 0.254] vote u 0.655 Jw,Jc 0.04557419455783032 0.04560790990144612 chal 2 cost vote 0.004847609126733819 appeal 0.0007482364806520151 appeal upheld in window 0.9958333333333333 heard 1.0
+B cmd at t* [ 0.232  0.251  0.254  0.256 -0.146] vote u 0.255 Jw,Jc 0.04120151909802447 0.04123197449426433 chal 2 cost vote 1.212874559296319e-05 appeal 6.025270184193438e-06 appeal upheld in window 0.46875 heard 1.0
+machine x86_64
+python 3.13.18
+numpy 2.5.3
+cycle_vote_students {'median': 571.664499148028, 'p99': 5146.102639464516, 'max': 29516.913999032113}
+cycle_appeal_students {'median': 921.3074999934179, 'p99': 5518.935500422231, 'max': 7299.130000319565}
+cycle_always_students {'median': 913.47650050011, 'p99': 5531.712729261926, 'max': 6800.008000936941}
+cycle_lookahead_all_students {'median': 658.1624993486912, 'p99': 4922.422909985471, 'max': 7038.116000330774}
+cycle_minimax_students {'median': 814.443000308529, 'p99': 5052.875519395457, 'max': 5627.701999401324}
+cycle_vote_teachers {'median': 1205.5365004925989, 'p99': 5972.828359281266, 'max': 12703.136999334674}
+teacher_Hinf {'median': 3.9690003177383915, 'p99': 10.607340627757289, 'max': 4061.4730005472666}
+teacher_SMC {'median': 11.119998816866428, 'p99': 37.66929865378187, 'max': 4096.106998986215}
+teacher_TubeMPC {'median': 455.5704990707454, 'p99': 4623.5026495560305, 'max': 5086.314000436687}
+teacher_Adaptive {'median': 9.825998859014362, 'p99': 28.55790038665871, 'max': 4095.6630000437144}
+teacher_DOB {'median': 10.284999007126316, 'p99': 28.384209963405734, 'max': 4086.910001205979}
+student_bank {'median': 35.80499924282776, 'p99': 77.0503892636041, 'max': 4713.452000942198}
+estimator {'median': 158.56749996601138, 'p99': 4249.409209387522, 'max': 5695.559000741923}
+admission5 {'median': 34.197500099253375, 'p99': 66.37911017605795, 'max': 4122.358999666176}
+backup {'median': 15.626000276824925, 'p99': 36.48656067525734, 'max': 4095.069998584222}
+election {'median': 43.00049931771355, 'p99': 115.83470952245916, 'max': 4192.963000605232}
+audit2 {'median': 139.24950053478824, 'p99': 4230.316439497982, 'max': 4337.43199937453}
+audit5 {'median': 86.17199910077034, 'p99': 4166.857189884467, 'max': 4377.6679995062295}
+typical {'points': 9856, 'four_one': 74, 'usable': 74, 'dissenter_right': 8, 'by_seat': [70, 4, 0, 0, 0], 'right_by_seat': [8, 0, 0, 0, 0]}
+envelope {'points': 9856, 'four_one': 128, 'usable': 128, 'dissenter_right': 43, 'by_seat': [119, 8, 0, 1, 0], 'right_by_seat': [41, 2, 0, 0, 0]}
+typical_faults {'points': 9856, 'four_one': 461, 'usable': 461, 'dissenter_right': 12, 'by_seat': [182, 85, 45, 56, 93], 'right_by_seat': [11, 0, 0, 1, 0]}
+typical agree 0.70862 cert {'sampled': 20000, 'same_structure': 11145, 'certified': 1727, 'certified_disagree': 0} p99 [0.0049 0.002  0.002  0.0015 0.0015]
+envelope agree 0.610735 cert {'sampled': 20000, 'same_structure': 10506, 'certified': 855, 'certified_disagree': 0} p99 [0.0176 0.0098 0.0093 0.0088 0.0088]
